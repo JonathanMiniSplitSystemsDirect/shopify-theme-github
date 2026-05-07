@@ -1,0 +1,61 @@
+<script async type="text/javascript">
+  var retry = 120;
+  var waitForBar = function(callback) {
+    if (retry > 0) {
+    if (typeof $ != "undefined") {
+    if ($(".aph_bar_bar").length > 0 && $(".aph_bar_bar").height() > 0) {
+    
+     callback(); 
+    }
+    else {
+      retry = retry - 1;
+      setTimeout(function() {
+        waitForBar(callback);
+      },100);
+    }
+  }
+  else {
+    retry = retry - 1;
+    setTimeout(function() {
+      waitForBar(callback);
+    },100);
+
+  }
+      
+    
+    }
+    
+  };
+  
+  
+
+  
+  waitForBar(function() {
+    var top=0;
+    var isFixed = false;
+    $(".aph_bar_bar").each(function(i) {
+      if ($(".hidBarPosition").eq(i).val() == "top") {
+    
+        top = top + $(".aph_bar_bar").eq(i).innerHeight();
+   
+    if ($(".aph_bar_bar").eq(i).css("position") == "fixed") {
+      isFixed = true;
+    }
+        
+      }
+     
+    });
+    $("head").append("<style>header {top:" + top + "px !important;}</style>");
+    if (isFixed) {
+    $("head").append("<style>header.shrink{top:" + top + "px !important;}</style>");
+    }
+    else {
+      $("head").append("<style>header.shrink{top:0 !important;}</style>");
+    }
+
+    
+      
+  });
+
+</script>
+<style>.aph_bar_message_body b {font-weight:bold !important;}</style>

@@ -1,0 +1,202 @@
+{%- liquid
+    layout none
+    assign on_sale = false
+    assign product_title = product.title
+    assign product_variant = product.selected_or_first_available_variant
+    assign product_variant_price = product_variant.price | money
+    assign product_variant_compare_at_price = product_variant.compare_at_price | money
+    assign is_product_available = product_variant.available
+    assign show_saved_amount = settings.show_saved_amount
+    assign product_layout_option = settings.product_layout_option
+    assign is_to_show_save_amount = false
+    assign is_to_show_sale_label = false
+    assign is_to_show_quickview = settings.collections_quickview
+    assign save_amount_money = 0
+    assign save_amount_percents = 0
+    assign products_max_desc_length_enable = settings.products_max_desc_length_enable
+    assign products_max_desc_length = settings.products_max_desc_length
+    assign display_review_star_collection = settings.display_review_star_collection
+    assign badges_enable = settings.badges_enable
+    assign sale_button_option = settings.sale_button_option
+    assign item_style = settings.options_styles
+    assign item_style_class = ""
+    if product_variant.compare_at_price > product_variant.price
+        assign on_sale = true
+        assign save_amount_money = product_variant.compare_at_price | minus: product_variant.price | money
+        assign save_amount_percents = product_variant.compare_at_price | minus: product_variant.price | times: 100.0 | divided_by: product_variant.compare_at_price | round
+    endif
+    if show_saved_amount
+        unless product_layout_option == "product_none"
+            if on_sale and is_product_available
+                assign is_to_show_save_amount = true
+            endif
+        endunless
+    endif
+    if show_saved_amount
+        unless product_layout_option == "product_none" and sale_button_option == "sale_button_option_six"
+            if on_sale and is_product_available
+                assign is_to_show_sale_label = true
+            endif
+        endunless
+    endif
+    if products_max_desc_length_enable
+        assign product_title = product_title | truncatewords: products_max_desc_length
+    endif
+    if item_style == "Option_1"
+        assign item_style_class = "product-grid-item--boxes"
+    endif
+    if item_style == "Option_2"
+        assign item_style_class = "product-grid-item--boxes-hover"
+    endif
+    capture styles
+        assign border_radius = settings.border_radius_products
+        if border_radius == "0"
+            assign border_radius = border_radius
+        else
+            assign border_radius = border_radius | append: "px"
+        endif
+        echo "--border-radius:" | append: border_radius | append: ";"
+    endcapture
+    assign styles = styles | strip_newlines
+-%}
+<div class="product-grid-item {{ item_style_class }}">
+    <div class="product-grid-item__inner" style="{{- styles -}}">
+        <div class="product-grid-item__media">
+            <a href="{{ product.url | within: collection }}" class="product-grid-item__image product-grid-item__image--zoom">
+              {%- if settings.lazyload -%}
+                <picture>
+                  <img src="{{ product.featured_image | img_url: '800x' | default: '' }}" alt="{{ product.featured_image.alt }}" class="first--image {{ settings.product_transitionn }}" width="800" height="800" loading="lazy" />
+                </picture>
+              {%- else -%}
+                <picture>
+                  <img src="{{ product.featured_image | img_url: '800x' | default: '' }}" alt="{{ product.featured_image.alt }}" class="first--image {{ settings.product_transitionn }}" width="800" height="800" loading="lazy" />
+                </picture>
+              {%- endif -%}
+            </a>
+            {% if is_to_show_save_amount %}
+                {% if product_layout_option == "product_one" or product_layout_option == "product_three" %}
+                    <div class="product-grid-item__save-amount product-grid-item__save-amount--absolute">
+                        {{ 'products.product.save' | t }}
+                        <span class='money'>
+                            {% if product_layout_option == "product_one" %}
+                                {{ save_amount_money }}
+                            {% endif %}
+                            {% if product_layout_option == "product_three" %}
+                                {{ save_amount_percents }}%
+                            {% endif %}
+                        </span>
+                    </div>
+                {% endif %}
+            {% endif %}
+            {% if badges_enable %}
+                {% render "product-badges" %}
+            {% endif %}
+            {% if is_to_show_quickview %}
+              {%- liquid
+                capture styles
+                  assign border_radius = settings.border_radius
+                  if border_radius == "0"
+                    assign border_radius = border_radius
+                  else
+                    assign border_radius = border_radius | append: "px"
+                  endif
+                  echo "--border-radius:" | append: border_radius | append: ";"
+                endcapture
+                assign styles = styles | strip_newlines
+              -%}
+              <button style="{{- styles -}}" class="product-grid-item__quick-view js-product-quick-view js-modal-link"
+                      data-modal-id="quick-view"
+                      data-product-handle="{{ product.handle }}">
+                {{ 'collections.grid.quick_buy' | t }}
+              </button>
+            {% endif %}
+            {% if is_product_available %}
+                {% if sale_button_option == "sale_button_option_one" %}
+                    <div class="product-sale-label product-sale-label--first"{% unless is_to_show_sale_label %} style="display:none"{% endunless %}>
+                        {{ 'products.product.sale' | t }}
+                        <span class="money product-sale-label__amount">
+                            {{ save_amount_money }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if sale_button_option == "sale_button_option_two" %}
+                    <div class="product-sale-label product-sale-label--two"{% unless is_to_show_sale_label %} style="display:none"{% endunless %}>
+                        {{ 'products.product.sale' | t }}
+                        <span class="money product-sale-label__amount">
+                            {{ save_amount_money }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if sale_button_option == "sale_button_option_three" %}
+                    <div class="product-sale-label product-sale-label--three"{% unless is_to_show_sale_label %} style="display:none"{% endunless %}>
+                        {{ 'products.product.on_sale' | t }}
+                    </div>
+                {% endif %}
+
+                {% if sale_button_option == "sale_button_option_four" %}
+                    <div class="product-sale-label product-sale-label--four"{% unless is_to_show_sale_label %} style="display:none"{% endunless %}>
+                        {{ 'products.product.on_sale' | t }}
+                    </div>
+                {% endif %}
+
+                {% if sale_button_option == "sale_button_option_five" %}
+                    <div class="product-sale-label product-sale-label--five"{% unless is_to_show_sale_label %} style="display:none"{% endunless %}>
+                        {{ 'products.product.sale' | t }}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+        <div class="product-grid-item__info">
+            <a href="{{ product.url | within: collection }}" class="product-grid-item__product-name">
+                {{ product_title }}
+            </a>
+            <div class="product-grid-item__price">
+                {% unless is_product_available %}
+                    {{ 'products.product.unavailable' | t }}
+                {% else %}
+                    <span class="money">
+                        {{ product_variant_price }}
+                    </span>
+                {% endunless %}
+
+                {% unless product_layout_option == "product_none" %}
+                    {% if on_sale and is_product_available %}
+                        <span class="money product-grid-item__compare-at-price">
+                            {{ product_variant_compare_at_price }}
+                        </span>
+                    {% endif %}
+                {% endunless %}
+            </div>
+
+            {% if is_to_show_save_amount %}
+                {% if product_layout_option == "product_two" or product_layout_option == "product_four" %}
+                    <div class="product-grid-item__save-amount product-grid-item__save-amount--static">
+                        {{ 'products.product.save' | t }}
+                        <span class='money'>
+                            {% if product_layout_option == "product_two" %}
+                                {{ save_amount_money }}
+                            {% endif %}
+                            {% if product_layout_option == "product_four" %}
+                                {{ save_amount_percents }}%
+                            {% endif %}
+                        </span>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            {% if display_review_star_collection %}
+                <div class="product-grid-item__reviews product-reviews-stars">
+                    {% if settings.product_review_type == "loox" %}
+                        <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+                    {% endif %}
+
+                    {% if settings.product_review_type == "shopify_reviews" %}
+                        <span class="shopify-product-reviews-badge" data-id="{{ product.id }}"></span>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

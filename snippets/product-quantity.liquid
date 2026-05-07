@@ -1,0 +1,16 @@
+{% if product.available and settings.display_quantity_dropdown %}
+  <div class="product-quantity js-product-quantity">
+    {% if multibuy_prompt and settings.multibuy_enable %}
+      <div class="quantity_top_space">&nbsp;</div>
+	{% endif %}
+    <div class="product-quantity__item">
+      <input type="number" name="quantity" data-no-replac {% if product.tags contains 'min_10' %}value="10" min="10"{% else %}value="1" min="1"{% endif %} max="99" class="input input--primary product-quantity__input js-quantity-input">
+      <div class="qty-btns">
+        <span class="product-quantity__action product-quantity__action--add js-quantity-add"></span>
+        <span class="product-quantity__action product-quantity__action--remove js-quantity-remove"></span>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <input type="hidden" class="js-quantity-input" name="quantity" {% if product.tags contains 'min_10' %}value="10" min="10"{% else %}value="1" min="1"{% endif %} max="99">
+{% endif %}

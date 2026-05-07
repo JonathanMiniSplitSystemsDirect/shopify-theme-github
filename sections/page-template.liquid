@@ -1,0 +1,140 @@
+<div class="container  header-space">
+  {% render 'breadcrumb' %}
+  <div class="grid">
+    <div class="grid__item large--one-whole page--item">
+      <h1>{{ page.title }}</h1>
+      <div class="rte">
+        {%- assign mtm_des = page.content
+          | replace: '<h1 class="', '<h2 style="font-size: 22px; margin: 0" class="h1 '
+          | replace: '<h1', '<h2 style="font-size: 22px; margin: 0" class="h1"'
+          | replace: '/h1>', '/h2>' -%}
+
+        {% assign htmlStr = mtm_des %}
+{% assign htmlStr = htmlStr | replace: "alt=''", 'alt=""' %}
+{% assign imgStarter = "<img" %}
+
+{% assign skipFirst = true %}
+{% assign prefixHtml = htmlStr | slice: 0, imgStarter.size    %}
+
+{% if prefixHtml == imgStarter %}
+    {% assign skipFirst = false %}
+{% endif %}
+
+{% assign firstImgDivision = htmlStr | split: imgStarter %}
+
+{% assign fullPack = "" %}
+
+{% for piece in firstImgDivision %}
+    {% if forloop.first and skipFirst %}
+        {% assign fullPack = fullPack | append: piece %}
+        {% continue %}
+    {% endif %}
+
+    {% assign copyOfPiece = piece %}
+      
+    {% assign imageEndDivision = copyOfPiece | split: ">" %}
+    {% assign contentText = imageEndDivision[0] %}
+    {% assign replaceText = contentText %}
+
+    {% assign alt_value = product.title | default: shop.name | escape %}
+    {% assign additionalElement = ' alt="' | append: alt_value | append: '" '    %}
+                      
+    {% unless contentText contains "alt=" %}
+        {% assign replaceText = contentText | append: additionalElement %}
+    {% else %}
+        {% if    contentText contains 'alt=""'%}
+            {% assign replaceText = contentText | replace: 'alt=""', additionalElement %}
+        {% endif %}
+    {% endunless %}
+
+    {% assign changedText ="" %}
+    {% if contentText %}
+        {% assign changedText = copyOfPiece | replace_first: contentText, replaceText %}
+    {% else %}
+        {% assign changedText = copyOfPiece    %}
+    {% endif %}
+      
+    {% if forloop.first %}
+        {% assign fullPack = fullPack | append: changedText %}
+    {% else %}
+        {% assign fullPack = fullPack | append: imgStarter | append: changedText %}
+    {% endif %}
+              
+{% endfor %}
+
+{%- assign htmlStr = fullPack -%}
+
+{% capture new_line %}
+{% endcapture %}
+{% assign new_line = new_line | replace: ' ', '' %}
+{% assign new_line_a = "<a" | append: new_line %}
+{% assign htmlStr = htmlStr | replace: new_line_a, "<a " | replace: "<a>", "<a >"  %}
+
+{% assign imgStarter = "<a " %}
+
+{% assign skipFirst = true %}
+{% assign prefixHtml = htmlStr | slice: 0, imgStarter.size    %}
+
+{% if prefixHtml == imgStarter %}
+    {% assign skipFirst = false %}
+{% endif %}
+
+{% assign firstImgDivision = htmlStr | split: imgStarter %}
+
+{% assign fullPack = "" %}
+
+{% for piece in firstImgDivision %}
+    {% if forloop.first and skipFirst %}
+        {% assign fullPack = fullPack | append: piece %}
+        {% continue %}
+    {% endif %}
+
+    {% assign copyOfPiece = piece %}
+      
+    {% assign imageEndDivision = copyOfPiece | split: ">" %}
+    {% assign contentText = imageEndDivision[0] %}
+    {% assign replaceText = contentText %}
+
+    {% assign hrefTemp = contentText | split: 'href="' %}
+    {% assign hrefContent = hrefTemp[1] | split: '"' | first %}
+
+    {% assign additionalElement = ' rel="nofollow" '    %}
+    {% assign storeHost = 'https://' | append: request.host %}
+    {% assign storeHostLen = storeHost | size %}
+    {% assign hrefHost = hrefContent | slice: 0, storeHostLen %}
+    {% unless hrefHost == storeHost %}
+        {% unless contentText contains "rel=" %}
+            {% assign replaceText = contentText | append: additionalElement %}
+        {% else %}
+                {% assign relTemp = contentText | split: 'rel="' %}
+                {% assign relContent = relTemp[1] | split: '"' | first %}
+                {% unless relContent contains "nofollow" %}
+                    {% assign newRel = relContent | append: " nofollow" %}
+                    {% assign replaceText = contentText | replace: relContent, newRel %}
+                {% endunless %}
+        {% endunless %}
+    {% endunless %}
+    {% assign changedText ="" %}
+    {% if contentText %}
+        {% assign changedText = copyOfPiece | replace_first: contentText, replaceText %}
+    {% else %}
+        {% assign changedText = copyOfPiece    %}
+    {% endif %}
+    {% if forloop.first %}
+        {% assign fullPack = fullPack | append: changedText %}
+    {% else %}
+        {% assign fullPack = fullPack | append: imgStarter | append: changedText %}
+    {% endif %}  
+{% endfor %}
+
+{{ fullPack }}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Page",
+    "settings": []
+  }
+{% endschema %}

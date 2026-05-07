@@ -1,0 +1,20 @@
+<div id="how-sezzle-works-container"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+      fetch('https://media.sezzle.com/how-sezzle-works/light-theme.html')
+      .then(response => {
+      if (!response.ok) {
+          throw new Error('failed to fetch `how sezzle works`: ' + response.status);
+      }
+          return response.text();
+      })
+      .then(html => {
+          const container = document.getElementById('how-sezzle-works-container');
+          container.innerHTML = html;
+  })
+  }catch(e){
+      console.error('Error rendering `how sezzle works`: ', e);
+  }
+});
+</script>

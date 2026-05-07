@@ -1,0 +1,113 @@
+<script>
+    (function () {
+    var script = document.createElement('script');
+    script.src = 'https://unpkg.com/web-vitals@4/dist/web-vitals.iife.js';
+    function tptSendReport(e) {
+        /* Log the Real user result */
+      if (e && e.rating) {
+        try {
+          if  (e.entries[0].target.className)
+            e.targetClass = e.entries[0].target.className;
+          if  (e.entries[0].target.id)
+            e.targetId = e.entries[0].target.id;
+          if  (e.entries[0].target.nodeName)
+            e.targetNodeName = e.entries[0].target.nodeName;
+        } catch (err) {
+          //
+        }
+        fetch("https://tapitaio.pwa-commerce.com/pb/rumlog.php", {
+          method: "POST",
+          body: JSON.stringify({ url: window.location.href, user_agent: navigator.userAgent, inner_width: window.innerWidth, poor: e }),
+          headers: {
+            "Content-type": "application/json; charset=UTF-8"
+          }
+        });
+      }
+        window.tptSentReport = true;
+    }
+    script.onload = function () {
+      webVitals.onINP(function(e){console.log(e);window.tptINP = e;tptSendReport(e);});
+    };
+    document.head.appendChild(script);
+  })();
+  
+</script>
+
+{% style %}
+    .main-content {
+        min-height: 100vh;
+    }
+   @media only screen and (min-width: 600px) {
+    main.main-content { 
+        margin-top: 201px;
+    }
+  }
+  @media (max-width:767px){.main-content{margin-top:142px !important;}}
+  .row.menu_bar.no-gutters {
+      width: 100vw;
+      min-height: 35px;
+  }
+  #snize_skeleton_results {
+      display: none !important;
+  }
+  header .noproclas {
+    min-width: 200px;
+}
+.product-images__thumbs-images img {
+  max-width: 120px;
+  
+}
+.product-images__thumbs {
+	max-height: 130px;
+	min-height: 100px;
+	overflow-y: hidden;
+}
+.product-images__slider-wrapper {
+	min-height: 300px;
+}
+.product-images__slider-wrapper  img {
+  min-height: 300px;
+}
+.container nav.breadcrumb {
+  min-height: 18px;
+}  
+{% endstyle %}
+<script>
+try {
+  window.tptCLSID = "main-product-info";
+  function tptCLSUpdate(opacityVal) {
+      if (
+          window.tptCLSID &&
+          window.sessionStorage
+      ) {
+          const tptCLSElement = document.getElementById(
+              window.tptCLSID
+          );
+          tptCLSElement.style.opacity = opacityVal;
+          if (opacityVal)
+              tptCLSElement.style.visibility = 'visibile';
+      }
+  }
+  if (!window.sessionStorage.getItem("clsloadedonce")) {
+      window.sessionStorage.setItem("clsloadedonce", 1);
+      [
+          10, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500,
+          550,
+      ].forEach(function (timer) {
+          setTimeout(() => {
+              try {
+                  tptCLSUpdate(0);
+              } catch (err) { }
+          }, timer);
+      });
+      setTimeout(
+          () => {
+              try {
+                  tptCLSUpdate(1);
+              } catch (err) { }
+          },
+          window.innerWidth > 800 ? 2200 : 2800
+      );
+  }
+} catch (err) { }
+</script>

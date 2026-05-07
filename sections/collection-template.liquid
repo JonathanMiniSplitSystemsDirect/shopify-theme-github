@@ -1,0 +1,123 @@
+{%- liquid
+	assign excludeTags = "view-size-chart||display-countdown||display-limited||custom-tabs||upsell-enable" | split: '||'
+	if settings.products_per_row == "2"
+		assign product_list_class_desk = "collection-page__product--two"
+	elsif settings.products_per_row == "3"
+		assign product_list_class_desk = "collection-page__product--three"
+	elsif settings.products_per_row == "4"
+		assign product_list_class_desk = "collection-page__product--four"
+	endif
+-%}
+{% paginate collection.products by settings.collections_pagination_items %}
+	<div class="container-fluid collection-page">
+		<div class="row">
+			<div class="container">
+				{% if settings.collection_breadcrumb %}
+					<div class="collection-page__mobile-breadcrumbs">
+						{% render 'breadcrumb' %}
+					</div>
+				{% endif %}
+
+				<div class="collection-page__header{% unless settings.collection_breadcrumb %} collection-page__header--space{% endunless %}">
+					{% if settings.collection_breadcrumb %}
+						{% render 'breadcrumb' %}
+					{% endif %}
+
+					<div class="collection-page__viewing">
+
+						{% if settings.collection_tags %}
+							<div class="collection-page__browse">
+								<label for="CollectionTags">
+									{{ 'collections.sorting.browse' | t }}:
+								</label>
+
+								<select name="CollectionTags" id="CollectionTags">
+									{% for tag in collection.all_tags %}
+										{% if forloop.first %}
+											<option {% unless current_tags %}selected="selected"{% endunless %} value="{% if collection.handle == "all" %}/collections/all{% else %}{{ collection.url }}{% endif %}">
+												{{ 'collections.sorting.all_items' | t }}
+											</option>
+										{% endif %}
+
+										{% unless excludeTags contains tag %}
+											{% unless tag contains "estimateend-" or tag contains "estimatestart-"  or tag contains "quantity-" or tag contains "quantitysold-" or tag contains "limited-default-" or tag contains "expire-" or tag contains "checklist-" or tag contains "personalisation-" or tag contains "personalization-" or tag contains "sizechart-" or tag contains "badge-" or tag contains "badgestyle-" or tag contains "displayquantity-" or tag contains "surfing_cross-" or tag contains "rr_track_" %}
+												<option {% if current_tags contains tag %}selected="selected"{% endif %} value="/collections/{% if collection.handle != blank %}{{ collection.handle }}{% else %}all{% endif %}/{{ tag | handleize }}">{{ tag | capitalize }}</option>
+											{% endunless %}
+										{% endunless %}
+									{% endfor %}
+								</select>
+							</div>
+						{% endif %}
+					</div>
+				</div>
+
+				{%- capture active_tags -%}
+					{% for tag in collection.all_tags %}
+						{% if current_tags contains tag %}
+							<div class="collection-page__tag">
+								{{ tag | prepend: '<span class="fas fa-times"></span>' | link_to_remove_tag: tag | replace: 'title=', 'selected   title=' }}
+							</div>
+						{% endif %}
+					{% endfor %}
+				{%- endcapture -%}
+
+				{% if active_tags != blank %}
+					<div class="collection-page__tags">
+						<div class="collection-page__tag-label">Filter by:</div>
+
+						{{- active_tags -}}
+
+						<div class="collection-page__tag collection-page__tag--remove{{ forloop.first }}">
+							<a href="{{ collection.url }}" title="Remove all">
+								<span class="fas fa-times"></span> Remove All
+							</a>
+						</div>
+					</div>
+				{% endif %}
+
+				<div class="collection-page__wrapper{% unless settings.showtitle %} collection-page__wrapper--top-space{% endunless %}" style="min-height: 100vh;">
+
+					<div class="collection-page__products-row{% unless available_filters %} collection-page__products-row--full-width{% endunless %}">
+						{% if settings.showtitle %}
+							<h1 class="collection-page__title h2">
+								{{ collection.title }}
+							</h1>
+						{% endif %}
+
+						{% if collection.description != blank %}
+							<div class="rte rte--header">
+								{%- assign rteContent = collection.description -%}
+									{%- if rteContent contains "http" -%}
+										{%- unless rteContent contains shop.secure_url -%}
+											{%- capture new_line -%}
+											{%- endcapture -%}
+											{%- assign new_line = new_line | replace: ' ', '' -%}
+											{%- assign new_line_a = "<a" | append: new_line -%}
+											{%- assign rteContent = rteContent | replace: new_line_a, "<a " | replace: "<a>", "<a >"  -%}
+											{%- assign rteContent =  rteContent | replace: '<a ', '<a rel="nofollow" ' -%}
+										{%- endunless -%}
+									{%- endif -%}
+									{{ rteContent }}
+							</div>
+						{% endif %}
+
+						<div class="collection-page__products-row-wrapper"  style="min-height: 100vh; min-width: calc(100vw - 30px);">
+							{% render 'searchanise-navigation' %}
+						</div>
+						{% comment %}
+						<div class="pagination">
+							{{ paginate | default_pagination | replace: '&laquo; Previous', '<i class="fa fa-angle-left"></i>' | replace: 'Next &raquo;', '<i class="fa fa-angle-right"></i>' }}
+						</div>
+						{% endcomment %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endpaginate %}
+{% schema %}
+  {
+    "name": "Collection Template",
+    "settings": []
+  }
+{% endschema %}

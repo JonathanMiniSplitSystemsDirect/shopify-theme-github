@@ -1,0 +1,1012 @@
+{% assign htmlStr = product.description 
+  | replace: '<h1 class="', '<h2 class="h1 '
+  | replace: '<h1', '<h2 class="h1"'
+  | replace: '/h1>', '/h2>' %}
+{% assign htmlStr = htmlStr | replace: "alt=''", 'alt=""' %}
+{% assign imgStarter = "<img" %}
+{% assign skipFirst = true %}
+{% assign prefixHtml = htmlStr | slice: 0, imgStarter.size    %}
+{% if prefixHtml == imgStarter %}
+    {% assign skipFirst = false %}
+{% endif %}
+{% assign firstImgDivision = htmlStr | split: imgStarter %}
+{% assign fullPack = "" %}
+{% for piece in firstImgDivision %}
+    {% if forloop.first and skipFirst %}
+        {% assign fullPack = fullPack | append: piece %}
+        {% continue %}
+    {% endif %}
+    {% assign copyOfPiece = piece %}
+    {% assign imageEndDivision = copyOfPiece | split: ">" %}
+    {% assign contentText = imageEndDivision[0] %}
+    {% assign replaceText = contentText %}
+    {% assign alt_value = product.title | default: shop.name | escape %}
+    {% assign additionalElement = ' alt="' | append: alt_value | append: '" '    %}
+    {% unless contentText contains "alt=" %}
+        {% assign replaceText = contentText | append: additionalElement %}
+    {% else %}
+        {% if    contentText contains 'alt=""'%}
+            {% assign replaceText = contentText | replace: 'alt=""', additionalElement %}
+        {% endif %}
+    {% endunless %}
+    {% assign changedText ="" %}
+    {% if contentText %}
+        {% assign changedText = copyOfPiece | replace_first: contentText, replaceText %}
+    {% else %}
+        {% assign changedText = copyOfPiece    %}
+    {% endif %}
+    {% if forloop.first %}
+        {% assign fullPack = fullPack | append: changedText %}
+    {% else %}
+        {% assign fullPack = fullPack | append: imgStarter | append: changedText %}
+    {% endif %}
+{% endfor %}
+{%- assign htmlStr = fullPack -%}
+{% capture new_line %}
+{% endcapture %}
+{% assign new_line = new_line | replace: ' ', '' %}
+{% assign new_line_a = "<a" | append: new_line %}
+{% assign htmlStr = htmlStr | replace: new_line_a, "<a " | replace: "<a>", "<a >"  %}
+{% assign imgStarter = "<a " %}
+{% assign skipFirst = true %}
+{% assign prefixHtml = htmlStr | slice: 0, imgStarter.size    %}
+{% if prefixHtml == imgStarter %}
+    {% assign skipFirst = false %}
+{% endif %}
+{% assign firstImgDivision = htmlStr | split: imgStarter %}
+{% assign fullPack = "" %}
+{% for piece in firstImgDivision %}
+    {% if forloop.first and skipFirst %}
+        {% assign fullPack = fullPack | append: piece %}
+        {% continue %}
+    {% endif %}
+
+    {% assign copyOfPiece = piece %}
+      
+    {% assign imageEndDivision = copyOfPiece | split: ">" %}
+    {% assign contentText = imageEndDivision[0] %}
+    {% assign replaceText = contentText %}
+
+    {% assign hrefTemp = contentText | split: 'href="' %}
+    {% assign hrefContent = hrefTemp[1] | split: '"' | first %}
+
+    {% assign additionalElement = ' rel="nofollow" '    %}
+    {% assign storeHost = 'https://' | append: request.host %}
+    {% assign storeHostLen = storeHost | size %}
+    {% assign hrefHost = hrefContent | slice: 0, storeHostLen %}
+    {% unless hrefHost == storeHost %}
+        {% unless contentText contains "rel=" %}
+            {% assign replaceText = contentText | append: additionalElement %}
+        {% else %}
+                {% assign relTemp = contentText | split: 'rel="' %}
+                {% assign relContent = relTemp[1] | split: '"' | first %}
+                {% unless relContent contains "nofollow" %}
+                    {% assign newRel = relContent | append: " nofollow" %}
+                    {% assign replaceText = contentText | replace: relContent, newRel %}
+                {% endunless %}
+        {% endunless %}
+    {% endunless %}
+    {% assign changedText ="" %}
+    {% if contentText %}
+        {% assign changedText = copyOfPiece | replace_first: contentText, replaceText %}
+    {% else %}
+        {% assign changedText = copyOfPiece    %}
+    {% endif %}
+    {% if forloop.first %}
+        {% assign fullPack = fullPack | append: changedText %}
+    {% else %}
+        {% assign fullPack = fullPack | append: imgStarter | append: changedText %}
+    {% endif %}  
+{% endfor %}
+
+<script language="javascript"  data-no-instant>
+  function emailCurrentPage(){
+    var txt1 = "Check out this site!";
+    window.location.href="mailto:?subject="+txt1+"&body="+escape(window.location.href);
+  }
+</script>
+<style>
+  .p-tag--buy-div { text-align: center; }
+  .progress.progress-striped { margin: 0; }
+  {% if settings.stickycartenable %}
+  	.cart__footer-icon.in { display: none; }
+  {% endif %}
+</style>
+{%- liquid
+  assign checklist = ""
+  assign view_size_chart = false
+  assign personalisation_string = ""
+  assign tab_below_atc = false
+  assign reviews_below_atc = false
+  assign no_tabs = false
+  assign custom_tabs = false
+  assign tabs_position_bottom_by_tag = false
+  assign product_flash_sold_enable = false
+  assign show_quantity_bar = false
+  assign quantity = 0
+  assign qty_sold = 0
+  assign display_limited = false
+  assign display_quantity = 0
+  assign limited_default = 0
+  assign show_order_estimate = true
+  assign multibuy_prompt = false
+  assign amazon_url = ""
+  assign free_shipping_product = false
+  assign display_countdown = false
+  assign expire = 72
+  assign size_chart_page = settings.sizing_chart_page
+  for tag in product.tags
+    assign tag = tag | downcase
+    if tag contains "checklist-"
+      capture checklist
+        if checklist == ""
+          echo tag | replace: "checklist-", ""
+        else
+          echo checklist | append: "|||" | append: tag | replace: "checklist-", ""
+        endif
+      endcapture
+    endif
+    if tag == "view-size-chart"
+      assign view_size_chart = true
+    endif
+    if tag contains "sizechart-"
+      assign size_chart_page = tag | replace: "sizechart-", ""
+    endif
+    if tag contains "personalisation-"
+      capture personalisation_string
+        if personalisation_string == ""
+          echo tag | replace: "personalisation-", ""
+        else
+          echo personalisation_string | append: "|||" | append: tag | replace: "personalisation-", ""
+        endif
+      endcapture
+    endif
+    if tag contains "personalization-"
+      capture personalisation_string
+        if personalisation_string == ""
+          echo tag | replace: "personalization-", ""
+        else
+          echo personalisation_string | append: "|||" | append: tag | replace: "personalization-", ""
+        endif
+      endcapture
+    endif
+    if tag == "tabs-below-atc"
+      assign tab_below_atc = true
+    endif
+    if tag == "reviews-below-atc"
+      assign reviews_below_atc = true
+    endif
+    if tag == "no-tabs"
+      assign no_tabs = true
+    endif
+    if tag == "tabs-bottom"
+      assign tabs_position_bottom_by_tag = true
+    endif
+    if tag == "custom-tabs"
+      assign custom_tabs = true
+    endif
+    if tag == "product-flash-sold"
+      assign product_flash_sold_enable = true
+    endif
+    if tag == "show_quantity_bar"
+      assign show_quantity_bar = true
+    endif
+    if tag contains "quantity-"
+      assign quantity = tag | replace: "quantity-", "" | times: 1
+    endif
+    if tag contains "quantitysold-"
+      assign qty_sold = tag | replace: "quantitysold-", "" | times: 1
+    endif
+    if tag == "display-limited"
+      assign display_limited = true
+    endif
+    if tag contains "displayquantity-"
+      assign display_quantity = tag | replace: "displayquantity-", "" | times: 1
+    endif
+    if tag contains "limited-default-"
+      assign limited_default = tag | replace: "limited-default-", ""
+    endif
+    if tag contains "display-shipping-countdown"
+      assign show_order_estimate = false
+    endif
+    if tag contains "multi-buy-prompt"
+      assign multibuy_prompt = true
+    endif
+    if tag contains "https:" or tag contains "http:" or tag contains "www."
+      assign amazon_url = tag
+    endif
+    if tag == "free-shipping"
+      assign free_shipping_product = true
+    endif
+    if tag == "display-countdown"
+      assign display_countdown = true
+    endif
+    if tag contains "expire-"
+      assign expire = tag | replace: "expire-", ""
+    endif
+  endfor
+-%}
+<section data-section-id="{{ section.id }}" data-section-type="product" data-enable-history-state="true">
+  {% render "product-meta-tags" with product: product %}
+  <div class="product js-product" data-handle="{{ product.handle }}">
+    <div class="container">
+      {% render 'breadcrumb' with product: product %}
+      <div class="product__main{% if settings.product_thumbnails == 'Bottom' %} product__main--slider-large{% endif %}{% if settings.scroll_image_feature %} js-product-main{% endif %}">
+        {% render "product-images-slider" with product: product %}
+        <div class="product-info" id="main-product-info">
+          {% form "product", product, id: form_id, class: "product-form" %}
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when '@app' -%}
+                  {% render block %}
+                {%- when 'title' -%}
+                  <h1 class="product-info__title">
+                    {{ product.title }}
+                  </h1>
+          <!-- Start of Judge.me code --> 
+      <div style='{{ jm_style }}' class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}' data-auto-install='false'>
+        {{ product.metafields.judgeme.badge }}
+      </div>  
+      <!-- End of Judge.me code -->
+                {%- when 'rating' -%}
+                  {% if section.settings.display_review_star_product %}
+                    <div id="goToReview" class="product-reviews-stars product-info__review-stars">
+                      {% if settings.productreview == "loox" %}
+                        <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+                      {% endif %}
+                      {% if settings.productreview == "shopify_reviews" %}
+                        <span class="shopify-product-reviews-badge" data-id="{{ product.id }}"></span>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                {%- when 'flash_sold' -%}
+                  {%- liquid
+                    if settings.product_flash_sold_enable and product_flash_sold_enable and product.available
+                      render "product-flash-sold" with product: product
+                    endif
+                  -%}
+                {%- when 'price' -%}
+                  <meta content="{{ shop.currency }}"/>
+                  <link href="http://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"/>
+                  {% render "product-price" with product: product %}
+                  <div class="hc-shop-pay--product-installments">
+                     {{ form | payment_terms }}
+                   </div>
+
+                {%- when 'sku' -%}
+                  {%- liquid
+                    if settings.display_sku
+                      render "product-sku" with product: product
+                    endif
+                  -%}
+                {%- when 'checklist' -%}
+                  {%- liquid
+                    if settings.enable_checklist and checklist != ""
+                      render "product-checklist" with checklist: checklist
+                    endif
+                  -%}
+                {%- when 'variant_picker' -%}
+                  <div class="product-selectors">
+                    {%- liquid
+                      if settings.variant_swatch
+                        render "product-variant-swatch" with product: product, unique_letter: "c", view_size_chart: view_size_chart
+                      else
+                        render "product-variant-selects" with product: product
+                      endif
+                    -%}
+                  </div>
+                  {%- liquid
+                    render "product-variants-select" with product: product
+                    if settings.product_personalisation
+                      render "product-personalisation-properties" with product: product, personalisation_string: personalisation_string
+                    endif
+                  -%}
+<div id="infiniteoptions-container"></div>
+          		{%- when 'quantity_atc_selector' -%}
+                  {% if product.available %}
+                    <div class="product-details{% if settings.cart_button_fullwidth %} product-details--full-width{% endif %} js-product-details{% unless product.selected_or_first_available_variant.available %} hidden{% endunless %}">
+                      <div class="product-details__row{% unless settings.cart_button_fullwidth %} product-details__row--small{% endunless %}">
+                        {% render "product-quantity" with multibuy_prompt: multibuy_prompt %}
+                        <div class="product-actions{% if multibuy_prompt and settings.multibuy_enable %} no-padding_top{% endif %}">
+                          {% assign hide_atc_on_mobile = settings.disableatc %}
+                          <div class="product-actions__row{% if hide_atc_on_mobile %} product-actions__row--hide-mobile{% endif %}">
+                            <div class="product-actions__add-to-cart-wrapper js-product-add-to-cart-wrapper">
+                              {%- liquid
+                                if multibuy_prompt and settings.multibuy_enable
+                                  render "product-multibuy-counter" with product: product
+                                endif
+                                if settings.amazonbutton and amazon_url != ""
+                                  render "product-amazon-button" with product: product, amazon_url: amazon_url
+                                else
+                                  render "product-add-to-cart" with product: product, free_shipping_product: free_shipping_product
+                                endif
+                              -%}
+                            </div>
+                            {% if settings.enable_wishlist %}
+                            <div class="product-actions__wishlist-wrapper">
+                              {% render "product-wishlist-button" with product: product %}
+                            </div>
+                            {% endif %}
+                          </div>
+                          <div class="product-actions__row">
+                            {% if settings.enable_checkout_icon %}
+                            <div class="product-actions__checkout-image{% if hide_atc_on_mobile %} product-actions__checkout-image--hide-margin-top-mobile{% endif %}">
+                              {% if settings.enable_custom_checkout_icon and settings.checkout_icon != blank %}
+                              <picture class="lazy">
+                                <img data-srcset="{{ settings.checkout_icon | img_url: 'master' }} 1x, {{ settings.checkout_icon | img_url: 'master' }} 2x"
+                                     srcset="{{ settings.checkout_icon | img_url: 'master' }}"
+                                     alt="Checkout Secure" loading="lazy" />
+                              </picture>
+                              {% else %}
+                              <picture class="lazy">
+                                <img data-srcset="{{ 'secure-checkout.png' | asset_img_url: 'master' }} 1x, {{ 'secure-checkout.png' | asset_img_url: 'master' }} 2x"
+                                     srcset="{{ 'secure-checkout.png' | asset_img_url: 'master' }}"
+                                     alt="Checkout Secure" loading="lazy" />
+                              </picture>
+                              {% endif %}
+                            </div>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="js-uplift-slider"></div>
+                      {%- liquid
+                        if section.settings.enable_product_review
+                          if section.settings.review_location == "show_reviews_separate_below_buttons"
+                            if settings.product_review_type == "loox"
+                              render 'product-reviews-loox' with product: product
+                            endif
+                            if settings.product_review_type == "shopify_reviews"
+                              render 'product-reviews-shopify' with product: product
+                            endif
+                          elsif reviews_below_atc
+                            if settings.product_review_type == "loox"
+                              render 'product-reviews-loox' with product: product
+                            endif
+                            if settings.product_review_type == "shopify_reviews"
+                              render 'product-reviews-shopify' with product: product
+                            endif
+                          endif
+                        endif
+                        if section.settings.description_location == 'description_below_buttons'
+                            render "product-description" with product: product
+                        endif
+                        unless no_tabs
+                          if tab_below_atc and section.settings.tabs_location == "tabs_below_buttons" and tabs_position_bottom_by_tag == false
+                            render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                          elsif section.settings.tabs_location == "tabs_below_buttons" and tabs_position_bottom_by_tag == false
+                            render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                          endif
+                        endunless
+                      -%}
+                    </div>
+                  {% endif %}
+          		{%- when 'scarcity_bar' -%}
+                  {%- liquid
+                    if product.available
+                      if settings.enable_product_progressbar and product.available
+                        if settings.use_tags_to_display_quantity != true or show_quantity_bar
+                          render "product-quantity-progress" with product: product, limited_default: limited_default, display_quantity: display_quantity, display_limited: display_limited, qty_sold: qty_sold, quantity: quantity
+                        endif
+                      endif
+                    endif
+                  -%}
+          		{%- when 'delivery_estimate' -%}
+                  {%- liquid
+                    if product.available
+                      if show_order_estimate
+                        if section.settings.enable_delivery_option
+                          render "product-delivery-estimate" with product: product
+                        endif
+                      endif
+                    endif
+                  -%}
+          		{%- when 'information_alert' -%}
+                  {%- liquid
+                    if product.available
+                      if settings.informations_alert_enable
+                        render "product-information-alert" with product: product
+                      endif
+                    endif
+                  -%}
+          		{%- when 'visitors_counter' -%}
+                  {%- liquid
+                    if product.available
+                      if settings.visitors_counter_enable
+                        render "product-visitors-counter" with product: product
+                      endif
+                    endif
+                  -%}
+          		{%- when 'orders_counter' -%}
+                  {%- liquid
+                    if product.available
+                      if settings.orders_counter_enable
+                        render 'product-orders-counter' with product: product
+                      endif
+                    endif
+                  -%}
+          		{%- when 'countdown_timer' -%}
+                  {%- liquid
+                    if product.available
+                      if settings.enable_countdown_timer
+                        if display_countdown
+                          if settings.timer_model == "timer_model_1"
+                            render "product-countdown-timer-1" with product: product, expire: expire
+                          endif
+                          if settings.timer_model == "timer_model_2"
+                            render "product-countdown-timer-2" with product: product, expire: expire
+                          endif
+                          if settings.timer_model == "timer_model_3"
+                            render "product-countdown-timer-3" with product: product, expire: expire
+                          endif
+                        endif
+                      endif
+                    endif
+                  -%}
+          		{%- when 'motivator_text' -%}
+                  {%- liquid
+                    if product.available
+                      if settings.product_show_motivator_text
+                        render "product-motivator-text" with product: product
+                      endif
+                    endif
+                  -%}
+          		{%- when 'motivator_additional_text' -%}
+                  {%- liquid
+                    if product.available
+                      if settings.product_we_ship_fast_hide
+                        render "product-motivator-additional-text" with product: product
+                      endif
+                    endif
+                  -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          {% endform %}
+          {%- liquid
+            render "variant-notify-me-new" with product: product
+            assign form_id = "AddToCartForm--" | append: product.id
+          	render "product-notify-me" with product: product
+          -%}
+          <div>
+            {%- liquid
+              render "product-reasons" with product: product, position: 'right'
+              unless no_tabs
+                if tab_below_atc and section.settings.tabs_location == "tabs_on_right_side" and tabs_position_bottom_by_tag == false
+                  render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                elsif section.settings.tabs_location == "tabs_on_right_side" and tabs_position_bottom_by_tag == false
+                  render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                endif
+              endunless
+            -%}
+          </div>
+        </div>
+      </div>
+      {% unless no_tabs %}
+      {% if section.settings.tabs_location == "tabs_below_images" or tabs_position_bottom_by_tag == true %}
+      {% if tab_below_atc %}
+      <div class="product__below">
+        {% render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc %}
+      </div>
+      {% else %}
+      <div class="product__below">
+        <div class="rte">
+          <div itemprop="description">{{ fullPack }}</div>
+        </div> 
+        {% comment %} 
+        {% render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc %}
+        {% endcomment %} 
+      </div>
+      {% endif %}
+      {% endif %}
+      {% endunless %}
+    </div>
+  </div>
+    {% unless product == empty %}
+        <script type="application/json" data-product-json>
+            {{ product | json }}
+        </script>
+    {% endunless %}
+    <script>
+        window.productVariantsInventories = [
+            {%- for variant in product.variants -%}
+                { "id": {{ variant.id }}, "quantity": {{ variant.inventory_quantity | default: 0 }} }
+                {% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+        ]
+    </script>
+</section>
+{% comment %}theme-check-disable NestedSnippet{% endcomment %}
+{%- liquid
+  if product.available
+    if settings.stickycartenable
+      render "product-sticky-cart" with product: product, show_reviews: section.settings.display_review_star_product, amazon_url: amazon_url
+    endif
+    unless settings.sticky_atc_mobile == "option_1"
+      render "product-sticky-cart-mobile" with product: product, amazon_url: amazon_url
+    endunless
+  endif
+-%}
+{% comment %}theme-check-enable NestedSnippet{% endcomment %}
+{% if settings.display_sizing_chart %}
+    {% if view_size_chart %}
+        <section id="size-chart" class="modal-new modal-new--wide">
+            <div class="modal-new__content">
+                <div class="modal-new__close" data-close>
+                    <span class="fa fa-times"></span>
+                </div>
+
+                <div class="modal-new__body rte">
+                    {{ pages[size_chart_page].content }}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endif %}
+{% if settings.product_thumbnails == 'Right' or settings.product_thumbnails == 'Left' %}
+<style>
+  div#shopify-section-product-template .myNewWrap {
+    {% if settings.product_thumbnails == 'Left' %}
+      float:left;
+    {% else %}
+      float:right;
+    {% endif %}
+    max-width:118px; margin-top:20px;
+  }
+  .bx-wrapper .bx-controls-direction a.bx-next {
+    top: initial;
+    right: initial;
+    left: 35%;
+    bottom: -19px;
+    -webkit-transform: rotate(90deg);
+    transform: rotate(90deg);
+  }
+  .bx-wrapper .bx-controls-direction a.bx-prev {
+    margin-top: -12px;
+    top: -6px;
+    left: 33%;
+    -webkit-transform: rotate(90deg);
+    transform: rotate(90deg);
+  }
+  .Thumbnail .shoptimized-086 {
+    position: relative;
+    top: 8px;
+  }
+  div#shopify-section-product-template .product--images>.bx-wrapper .bx-viewport {
+    margin-top: 20px;
+  }
+  .product-single__thumbnails  button.PrevArrow.slick-arrow , .product-single__thumbnails  button.NextArrow.slick-arrow {
+    height: 24px;
+    background: #fff; z-index:4;
+    width: 120px !important;
+  }
+  .product-single__thumbnails .PrevArrow .Thumbnail{
+    background-color: #fff;  top:0; width: 40px !important; height: 40px; border-radius: 50%; border: 1px solid #ebebeb;
+    background-repeat: no-repeat;    z-index:55; position:relative; display:block; margin:0 auto -20px;
+    background-position: center;
+  }
+  .product-single__thumbnails .NextArrow .Thumbnail {
+    bottom: 0;
+    background-color: #fff;
+    background-repeat: no-repeat;  width: 40px !important; height: 40px; border-radius: 50%; border: 1px solid #ebebeb;
+    background-position: center; transform:rotate(180deg); z-index:55; position:relative; display:block; margin:-35px auto 0;
+  }
+  div#shopify-section-product-template .product-single__photos {
+    {% if product.images.size > 1 %}
+      width: calc(100% - 125px);
+      float: left;
+    {% endif %}
+  }
+  @media screen and (max-width:767px) {
+    div#shopify-section-product-template .hideinmobile .product-single__photos{width:100%;
+      float: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+  div#shopify-section-product-template .product-single__thumbnails{
+    width:120px !important;
+    background-color: {{ settings.color_body_bg }};
+  }
+  .description--tabs .tabs .ui-tabs-nav {
+    background-color: {{ settings.color_body_bg }};
+  }
+  div#shopify-section-product-template  .bx-wrapper{float:right}
+  div#shopify-section-product-template .product--images>.bx-wrapper .bx-viewport{ width:120px !important;}
+  .social-sharing{clear:both;}
+  .product-single__thumbnails li{margin-bottom:0;}
+  div#shopify-section-product-template .thumb-left .product-single__photos { float: right;}
+  div#shopify-section-product-template .thumb-left .bx-wrapper{float:none !important;}
+  @media screen and (max-width:640px) {
+    div#shopify-section-product-template .myNewWrap .bx-wrapper .bx-viewport {
+      margin-top: 30px;
+    }
+    .bx-wrapper .bx-controls-direction a.bx-prev {
+      left: 20%;
+      margin-top: -22px;
+      top: 0px;
+      position: absolute;
+    }
+    .bx-wrapper .bx-controls-direction a.bx-next {
+      left: 9%;
+      bottom: -12px;
+      position: absolute;
+    }
+    .bx-controls-direction {
+      position: initial;
+    }
+    div#shopify-section-product-template .myNewWrap{
+      {% if settings.product_thumbnails == 'Left' %}
+      float:left;
+      {% else %}
+      float:right;
+      {% endif %}max-width:66px;}
+    div#shopify-section-product-template .product--images>.bx-wrapper .bx-viewport{margin-top: 30px;}
+    {% if product.images.size > 1 %}
+    div#shopify-section-product-template .product-single__photos {
+      width: calc(100% - 66px);
+    }
+    {% endif %}
+    div#shopify-section-product-template .product-single__thumbnails{ width:70px !important;}
+    div#shopify-section-product-template  .bx-wrapper{float:right}
+    div#shopify-section-product-template .product--images>.bx-wrapper .bx-viewport{ width:70px !important;}
+    .product-single__thumbnails  button.PrevArrow.slick-arrow , .product-single__thumbnails  button.NextArrow.slick-arrow {width:70px !important;}
+    .product-single__thumbnails .PrevArrow .Thumbnail, .product-single__thumbnails .NextArrow .Thumbnail{width: 35px !important; height: 35px;}
+    {% if settings.product_thumbnails == 'Right' %}
+    .bx-wrapper .bx-controls-direction a.bx-prev {
+      left: 20%;
+      margin-top: -22px;
+      top: 28px;
+    }
+    {% endif %}
+  }
+</style>
+{% endif %}
+{% render 'cross-sell-popup' %}
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "This section is for Description Tabs Settings."
+    },
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_product_tabs",
+      "label": "Enable tabs",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tabs_location",
+      "label": "Tabs location",
+      "options": [
+        {
+          "value": "tabs_below_buttons",
+          "label": "Show tabs below ATC button"
+        },
+        {
+          "value": "tabs_below_images",
+          "label": "Show tabs below images"
+        },
+        {
+          "value": "tabs_on_right_side",
+          "label": "Show tabs on right hand side"
+        }
+      ],
+      "default": "tabs_below_images"
+    },
+    {
+      "type": "select",
+      "id": "default_tab",
+      "label": "Select default tab",
+      "options": [
+        {
+          "value": "0",
+          "label": "Description tab"
+        },
+        {
+          "value": "1",
+          "label": "Tab 1"
+        },
+        {
+          "value": "2",
+          "label": "Tab 2"
+        },
+        {
+          "value": "3",
+          "label": "Tab 3"
+        },
+        {
+          "value": "4",
+          "label": "Tab 4"
+        },
+        {
+          "value": "5",
+          "label": "Tab 5"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Description tab settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_description_tab",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "description_tab_heading",
+      "label": "Tab heading",
+      "default": "Description"
+    },
+    {
+      "type": "select",
+      "id": "description_location",
+      "label": "Location",
+      "options": [
+        {
+          "value": "description_below_buttons",
+          "label": "Show description below ATC button"
+        },
+        {
+          "value": "in_tabs",
+          "label": "Show description in tabs"
+        }
+      ],
+      "default": "in_tabs"
+    },
+    {
+      "type": "header",
+      "content": "Shipping tab settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shipping_tab",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_tab_header",
+      "label": "Tab heading",
+      "default": "Shipping"
+    },
+    {
+      "type": "text",
+      "id": "shipping_tab_shipping_label",
+      "label": "Shipping label",
+      "default": "Shipping"
+    },
+    {
+      "type": "text",
+      "id": "shipping_tab_shipping_text",
+      "label": "Shipping text",
+      "default": "This item ships to {country}",
+      "info": "'{country}' will be replaced by target country name."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_flag",
+      "label": "Show country flag",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_delivery_option",
+      "label": "Show product delivery",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_tab_delivery_label",
+      "label": "Delivery label",
+      "default": "Delivery"
+    },
+    {
+      "type": "text",
+      "id": "shipping_tab_delivery_estimate_text",
+      "label": "Delivery estimate text",
+      "default": "Estimated between {start_date} and {end_date}.",
+      "info": "'{start_date}' and '{end_date}' will be replaced by actual dates."
+    },
+    {
+      "type": "text",
+      "id": "shipping_tab_delivery_information_text",
+      "label": "Delivery information text",
+      "default": "Will usually ship within 1 business day."
+    },
+    {
+      "type": "text",
+      "id": "delivery_start",
+      "label": "Delivery start date",
+      "info": "Minimum days for delivery from current date",
+      "default": "10"
+    },
+    {
+      "type": "text",
+      "id": "delivery_end",
+      "label": "Delivery end date",
+      "info": "Maximum days for delivery from current date",
+      "default": "15"
+    },
+    {
+      "type": "text",
+      "id": "delivery_cut_off",
+      "label": "Delivery cut off",
+      "info": "Number only (24 hours format - 16:00:00 means 4PM) relative to timezone of seller",
+      "default": "16:00:00"
+    },
+    {
+      "type": "text",
+      "id": "delivery_off_days",
+      "label": "Delivery exclude days",
+      "default": "SAT SUN",
+      "info": "Use the 'MON','TUE','WED','THU','FRI','SAT' and 'SUN'. Separate exclude days with a space."
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_tab_text",
+      "label": "Tab text"
+    },
+    {
+      "type": "header",
+      "content": "Reviews tab settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_product_review",
+      "label": "Enable",
+      "info": "Only displays when custom tabs are not enabled & will only work if Shopify or Loox are installed.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "review_location",
+      "label": "Show reviews",
+      "options": [
+        {
+          "value": "show_reviews_separate_below_buttons",
+          "label": "Show reviews below ATC button"
+        },
+        {
+          "value": "show_reviews_separate",
+          "label": "Show reviews as separate section below tabs"
+        },
+        {
+          "value": "in_tabs",
+          "label": "Show reviews in tabs"
+        }
+      ],
+      "default": "in_tabs"
+    },
+    {
+      "type": "text",
+      "id": "product_review_tab_heading",
+      "label": "Review tab heading",
+      "default": "REVIEW"
+    },
+    {
+      "type": "checkbox",
+      "id": "display_review_star_product",
+      "label": "Enable review stars",
+      "default": true
+    }
+  ],
+  "blocks": [
+	{
+      "type": "@app"
+    },
+    {
+      "type": "custom_tabs",
+      "name": "Custom Tab",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_tab",
+          "label": "Enable"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1
+    },
+	{
+      "type": "sku",
+      "name": "SKU",
+      "limit": 1
+    },
+	{
+      "type": "checklist",
+      "name": "Checklist",
+      "limit": 1
+    },
+    {
+      "type": "quantity_atc_selector",
+      "name": "Quantity and Buy buttons",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1
+    },
+    {
+      "type": "flash_sold",
+      "name": "Flash sold",
+      "limit": 1
+    },
+    {
+      "type": "rating",
+      "name": "Review Star",
+      "limit": 1
+    },
+    {
+      "type": "scarcity_bar",
+      "name": "Scarcity Bar",
+      "limit": 1
+    },
+    {
+      "type": "delivery_estimate",
+      "name": "Delivery Estimate",
+      "limit": 1
+    },
+	{
+      "type": "information_alert",
+      "name": "Information Alert",
+      "limit": 1
+    },
+	{
+      "type": "visitors_counter",
+      "name": "Visitors Counter",
+      "limit": 1
+    },
+	{
+      "type": "orders_counter",
+      "name": "Orders Counter",
+      "limit": 1
+    },
+	{
+      "type": "countdown_timer",
+      "name": "Countdown Timer",
+      "limit": 1
+    },
+	{
+      "type": "motivator_text",
+      "name": "Promotion Bar",
+      "limit": 1
+    },
+	{
+      "type": "motivator_additional_text",
+      "name": "Text Under Call-To-Action",
+      "limit": 1
+    }
+  ]
+}
+{% endschema %}
