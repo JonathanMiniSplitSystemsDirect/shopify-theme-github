@@ -34,7 +34,7 @@
                       if settings.mobile_products_per_row == '2'
                         assign mobile_product_list_class = 'small--one-half'
                       endif
-                      render 'product-grid-item' with product: product, product_list_class: product_list_class, mobile_product_list_class: mobile_product_list_class
+                      render 'product-grid-item' with product, product: product, product_list_class: product_list_class, mobile_product_list_class: mobile_product_list_class
                     endfor
                   -%}
               {% if settings.show_in_carousel %} 
@@ -69,4 +69,15 @@
     "name": "Collections List",
     "settings": []
   }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "                      render 'product-grid-item' with product: product, product_list_class:
+    product_list_class, mobile_product_list_class: mobile_product_list_class"
+  to: "                      render 'product-grid-item' with product, product: product,
+    product_list_class: product_list_class, mobile_product_list_class: mobile_product_list_class"
+  position: 1681..1854
+{%- endcomment -%}

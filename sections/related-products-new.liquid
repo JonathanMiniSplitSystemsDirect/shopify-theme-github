@@ -28,7 +28,7 @@
                                     if count < max_products_count
                                         assign count = count | plus: 1
                                         echo "<div>"
-                                            render "product-grid-item-new" with product: product
+                                            render "product-grid-item-new" with product, product: product
                                         echo "</div>"
                                     else
                                         break
@@ -84,3 +84,15 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '                                            render "product-grid-item-new"
+    with product: product'
+  to: '                                            render "product-grid-item-new"
+    with product, product: product'
+  position: 1688..1793
+{% endcomment %}

@@ -12,7 +12,7 @@
 	assign button_text_color = section.settings.button_text_color
 	assign is_mobile = false
 	if blocks.size > 0
-		render 'slideshow' with fullwidth: fullwidth, bottom_padding: bottom_padding, dots: dots, speed: speed, blocks: blocks, heading_color: heading_color, heading_font_size: heading_font_size, subheading_color: subheading_color, subheading_font_size: subheading_font_size, button_bg_color: button_bg_color, button_text_color: button_text_color, is_mobile: is_mobile
+		render 'slideshow' with fullwidth, fullwidth: fullwidth, bottom_padding: bottom_padding, dots: dots, speed: speed, blocks: blocks, heading_color: heading_color, heading_font_size: heading_font_size, subheading_color: subheading_color, subheading_font_size: subheading_font_size, button_bg_color: button_bg_color, button_text_color: button_text_color, is_mobile: is_mobile
 	endif
 -%}
 
@@ -286,3 +286,21 @@
 	]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "\t\trender 'slideshow' with fullwidth: fullwidth, bottom_padding: bottom_padding,
+    dots: dots, speed: speed, blocks: blocks, heading_color: heading_color, heading_font_size:
+    heading_font_size, subheading_color: subheading_color, subheading_font_size: subheading_font_size,
+    button_bg_color: button_bg_color, button_text_color: button_text_color, is_mobile:
+    is_mobile"
+  to: "\t\trender 'slideshow' with fullwidth, fullwidth: fullwidth, bottom_padding:
+    bottom_padding, dots: dots, speed: speed, blocks: blocks, heading_color: heading_color,
+    heading_font_size: heading_font_size, subheading_color: subheading_color, subheading_font_size:
+    subheading_font_size, button_bg_color: button_bg_color, button_text_color: button_text_color,
+    is_mobile: is_mobile"
+  position: 639..1012
+{% endcomment %}

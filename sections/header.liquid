@@ -177,7 +177,7 @@
     <div class="container">
       <div class="menu{% if settings.showhighlightbar %} menu--show-highlight-bar{% endif %}{% if settings.alignment_of_nav == 'center' %} menu--center-mode{% endif %}">
         <ul>
-          {% render "header-linklist" with header_linklist: section.settings.header_linklist_1 %}
+          {% render "header-linklist" with header_linklist, header_linklist: section.settings.header_linklist_1 %}
           {% if section.settings.megamenu_custom_link_enable %}
             {%- liquid
               assign customLinkHTML = ""
@@ -360,7 +360,7 @@
                               {% if block.settings.megamenu_1_default_collection != "" %}
                                 {% for product in collections[block.settings.megamenu_1_default_collection].products limit: menuprodlimit %}
                                   <div class="{% if menuprodlimit == 4 %} col-md-3 {% elsif menuprodlimit == 3 %} col-md-3 {% else %}col-md-6 {% endif %}">
-                                    {% render 'product-grid-navigation' with product: product %}
+                                    {% render 'product-grid-navigation' with product, product: product %}
                                   </div>
                                 {% endfor %}
                               {% endif %}
@@ -374,7 +374,7 @@
           	  {% endif %}
           	{% endfor %}
           {% endif %}
-          {% render "header-linklist" with header_linklist: section.settings.header_linklist_2 %}
+          {% render "header-linklist" with header_linklist, header_linklist: section.settings.header_linklist_2 %}
         </ul>
       </div>
       {% if settings.enable_header_contact %}
@@ -454,7 +454,7 @@
       <span class="fallback-text">Close Menu</span>
     </button>
     <ul>
-      {% render "header-linklist-mobile" with header_linklist: section.settings.header_linklist_1 %}
+      {% render "header-linklist-mobile" with header_linklist, header_linklist: section.settings.header_linklist_1 %}
       {% if section.settings.megamenu_custom_link_enable %}
         {%- liquid
           assign customLinkHTML = ""
@@ -589,7 +589,7 @@
       	{% endfor %}
       {% endif %}
       {%- liquid
-      	render "header-linklist-mobile" with header_linklist: section.settings.header_linklist_2
+      	render "header-linklist-mobile" with header_linklist, header_linklist: section.settings.header_linklist_2
       -%}
       {% unless settings.show_currency_in_search_mob %}
         {% if settings.show_multiple_currencies %}
@@ -1200,4 +1200,31 @@
 }
 {% endschema %}
 {% comment %}theme-check-enable RemoteAsset{% endcomment %}
-{% comment %}theme-check-enable TemplateLength{% endcomment %}
+{% comment %}theme-check-enable TemplateLength{% endcomment %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "header-linklist" with header_linklist: section.settings.header_linklist_1
+    %}'
+  to: '{% render "header-linklist" with header_linklist, header_linklist: section.settings.header_linklist_1
+    %}'
+  position: 10208..10312
+- from: "{% render 'product-grid-navigation' with product: product %}"
+  to: "{% render 'product-grid-navigation' with product, product: product %}"
+  position: 22352..22421
+- from: '{% render "header-linklist" with header_linklist: section.settings.header_linklist_2
+    %}'
+  to: '{% render "header-linklist" with header_linklist, header_linklist: section.settings.header_linklist_2
+    %}'
+  position: 22842..22946
+- from: '{% render "header-linklist-mobile" with header_linklist: section.settings.header_linklist_1
+    %}'
+  to: '{% render "header-linklist-mobile" with header_linklist, header_linklist: section.settings.header_linklist_1
+    %}'
+  position: 26332..26443
+- from: 'render "header-linklist-mobile" with header_linklist: section.settings.header_linklist_2'
+  to: 'render "header-linklist-mobile" with header_linklist, header_linklist: section.settings.header_linklist_2'
+  position: 32970..33075
+{%- endcomment -%}

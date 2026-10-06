@@ -61,7 +61,7 @@
             {% if enable_quantity_progress %}
                 {% if settings.use_tags_to_display_quanitity != true or show_quantity_bar %}
                     <div class="statistics-slider__content">
-                        {% render "product-quantity-progress" with limited_default: limited_default, qty_sold: qty_sold, quantity: quantity, display_limited: display_limited %}
+                        {% render "product-quantity-progress" with limited_default, limited_default: limited_default, qty_sold: qty_sold, quantity: quantity, display_limited: display_limited %}
                     </div>
                 {% endif %}
             {% endif %}
@@ -110,7 +110,7 @@
                 assign informations_alert_text = section.settings.informations_alert_text
               -%}
               <div class="statistics-slider__content">
-                  {% render "product-information-alert" with display_quantity_count_demo_data: display_quantity_count_demo_data, visitors_counter_enable_demo_data: visitors_counter_enable_demo_data, orders_counter_enable_demo_data: orders_counter_enable_demo_data, informations_alert_text: informations_alert_text %}
+                  {% render "product-information-alert" with display_quantity_count_demo_data, display_quantity_count_demo_data: display_quantity_count_demo_data, visitors_counter_enable_demo_data: visitors_counter_enable_demo_data, orders_counter_enable_demo_data: orders_counter_enable_demo_data, informations_alert_text: informations_alert_text %}
               </div>
             {% endif %}
 
@@ -122,7 +122,7 @@
 
             {% if enable_orders_counter %}
                 <div class="statistics-slider__content">
-                    {% render "product-orders-counter" with orders_counter_text: orders_counter_text %}
+                    {% render "product-orders-counter" with orders_counter_text, orders_counter_text: orders_counter_text %}
                 </div>
             {% endif %}
 
@@ -134,7 +134,7 @@
 
             {% if enable_shipping_text %}
                 <div class="statistics-slider__content js-slide-motivator-text">
-                    {% render "product-motivator-text" with product_motivator_text: free_shipping_text, free_shipping_text: free_shipping_text_free, show_country_and_flag: show_country_and_flag %}
+                    {% render "product-motivator-text" with product_motivator_text, product_motivator_text: free_shipping_text, free_shipping_text: free_shipping_text_free, show_country_and_flag: show_country_and_flag %}
                 </div>
             {% endif %}
 
@@ -313,4 +313,37 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-quantity-progress" with limited_default: limited_default,
+    qty_sold: qty_sold, quantity: quantity, display_limited: display_limited %}'
+  to: '{% render "product-quantity-progress" with limited_default, limited_default:
+    limited_default, qty_sold: qty_sold, quantity: quantity, display_limited: display_limited
+    %}'
+  position: 2677..2846
+- from: '{% render "product-information-alert" with display_quantity_count_demo_data:
+    display_quantity_count_demo_data, visitors_counter_enable_demo_data: visitors_counter_enable_demo_data,
+    orders_counter_enable_demo_data: orders_counter_enable_demo_data, informations_alert_text:
+    informations_alert_text %}'
+  to: '{% render "product-information-alert" with display_quantity_count_demo_data,
+    display_quantity_count_demo_data: display_quantity_count_demo_data, visitors_counter_enable_demo_data:
+    visitors_counter_enable_demo_data, orders_counter_enable_demo_data: orders_counter_enable_demo_data,
+    informations_alert_text: informations_alert_text %}'
+  position: 5198..5530
+- from: '{% render "product-orders-counter" with orders_counter_text: orders_counter_text
+    %}'
+  to: '{% render "product-orders-counter" with orders_counter_text, orders_counter_text:
+    orders_counter_text %}'
+  position: 5925..6029
+- from: '{% render "product-motivator-text" with product_motivator_text: free_shipping_text,
+    free_shipping_text: free_shipping_text_free, show_country_and_flag: show_country_and_flag
+    %}'
+  to: '{% render "product-motivator-text" with product_motivator_text, product_motivator_text:
+    free_shipping_text, free_shipping_text: free_shipping_text_free, show_country_and_flag:
+    show_country_and_flag %}'
+  position: 6451..6651
+{%- endcomment -%}

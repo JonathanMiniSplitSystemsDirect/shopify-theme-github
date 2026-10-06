@@ -276,7 +276,7 @@
                                     -%}
                                     {% if  hideupsell == false %} 
                                       <div class="collection-page__product {{ product_list_class_desk }}{% if settings.mobile_products_per_row == '2' %} collection-page__product--mobile-two{% endif %}">
-                                        {% render 'product-grid-item-new' with type: type, product: product %}
+                                        {% render 'product-grid-item-new' with type, type: type, product: product %}
                                       </div>
                                     {% endif %}
                                   {% endif %}
@@ -299,4 +299,13 @@
     "name": "Search",
     "settings": []
   }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'product-grid-item-new' with type: type, product: product %}"
+  to: "{% render 'product-grid-item-new' with type, type: type, product: product %}"
+  position: 12637..12713
+{%- endcomment -%}

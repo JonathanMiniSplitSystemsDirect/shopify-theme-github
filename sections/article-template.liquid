@@ -168,7 +168,7 @@
       Show off meta information like comments and tags.
     {% endcomment %}
     <ul class="inline-list">
-      {% render 'tags-article' with article: article %}
+      {% render 'tags-article' with article, article: article %}
     </ul>
 
     {% comment %}
@@ -247,7 +247,7 @@
               {% endcomment %}
               {% for comment in article.comments %}
                 <li id="{{ comment.id }}" class="comment{% unless number_of_comments > article.comments_count %}{% if forloop.first %} first{% endif %}{% endunless %}{% if forloop.last %} last {% endif %}">
-                  {% render 'comment' with comment: comment %}
+                  {% render 'comment' with comment, comment: comment %}
                 </li>
 
                 {% unless forloop.last %}
@@ -407,4 +407,16 @@
     "name": "Article",
     "settings": []
   }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'tags-article' with article: article %}"
+  to: "{% render 'tags-article' with article, article: article %}"
+  position: 6188..6246
+- from: "{% render 'comment' with comment: comment %}"
+  to: "{% render 'comment' with comment, comment: comment %}"
+  position: 9321..9374
+{%- endcomment -%}

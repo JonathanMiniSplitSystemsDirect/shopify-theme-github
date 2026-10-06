@@ -1,34 +1,80 @@
 {%- liquid
     if settings.show_upsell_related_collection1 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection1]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-1'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-1'
     endif
     if settings.show_upsell_related_collection2 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection2]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-2'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-2'
     endif
     if settings.show_upsell_related_collection3 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection3]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-3'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-3'
     endif
     if settings.show_upsell_related_collection4 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection4]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-4'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-4'
     endif
     if settings.show_upsell_related_collection5 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection5]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-5'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-5'
     endif
     if settings.show_upsell_related_collection6 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection6]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-6'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-6'
     endif
     if settings.show_upsell_related_collection7 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection7]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-7'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-7'
     endif
     if settings.show_upsell_related_collection8 != blank
         assign cross_sell_collection = collections[settings.show_upsell_related_collection8]
-        render "cross-sell-popup-collection" with cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-8'
+        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection: cross_sell_collection, cross_sell_id: 'cross-sell-8'
     endif
--%}
+-%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-1'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-1'''
+  position: 161..309
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-2'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-2'''
+  position: 470..618
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-3'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-3'''
+  position: 779..927
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-4'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-4'''
+  position: 1088..1236
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-5'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-5'''
+  position: 1397..1545
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-6'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-6'''
+  position: 1706..1854
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-7'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-7'''
+  position: 2015..2163
+- from: '        render "cross-sell-popup-collection" with cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-8'''
+  to: '        render "cross-sell-popup-collection" with cross_sell_collection, cross_sell_collection:
+    cross_sell_collection, cross_sell_id: ''cross-sell-8'''
+  position: 2324..2472
+{%- endcomment -%}

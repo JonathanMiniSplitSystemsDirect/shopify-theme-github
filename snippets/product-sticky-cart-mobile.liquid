@@ -11,21 +11,50 @@
 <div class="product-sticky-cart-mobile js-product-sticky-cart-mobile hidden-untile-main-button" data-section-type="product-sticky-bar-mobile" data-enable-history-state="true">
     {% if settings.enable_wishlist %}
         <div class="product-sticky-cart-mobile__wish-list">
-            {% render "product-wishlist-button" with product: product %}
+            {% render "product-wishlist-button" with product, product: product %}
         </div>
     {% endif %}
     {%- liquid
         if settings.amazonbutton and product_external_url != blank
-            render "mobile-sticky-amazon" with product: product, product_external_url: product_external_url
+            render "mobile-sticky-amazon" with product, product: product, product_external_url: product_external_url
         else
             form "product", product, id: form_id, class: "product-form product-sticky-cart-mobile__buttons"
-                render "mobile-sticky-add-to-cart" with product: product
+                render "mobile-sticky-add-to-cart" with product, product: product
                 if settings.sticky_atc_mobile == "option_2" or settings.sticky_atc_mobile == "option_3"
-                    render "mobile-sticky-buy-now" with product: product
+                    render "mobile-sticky-buy-now" with product, product: product
                 endif
             endform
         endif
-        render "product-variants-select" with product: product
-        render "mobile-sticky-slide-popup" with product: product, current_variant: current_variant
+        render "product-variants-select" with product, product: product
+        render "mobile-sticky-slide-popup" with product, product: product, current_variant: current_variant
     -%}
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-wishlist-button" with product: product %}'
+  to: '{% render "product-wishlist-button" with product, product: product %}'
+  position: 667..736
+- from: '            render "mobile-sticky-amazon" with product: product, product_external_url:
+    product_external_url'
+  to: '            render "mobile-sticky-amazon" with product, product: product, product_external_url:
+    product_external_url'
+  position: 850..966
+- from: '                render "mobile-sticky-add-to-cart" with product: product'
+  to: '                render "mobile-sticky-add-to-cart" with product, product: product'
+  position: 1088..1169
+- from: '                    render "mobile-sticky-buy-now" with product: product'
+  to: '                    render "mobile-sticky-buy-now" with product, product: product'
+  position: 1274..1355
+- from: '        render "product-variants-select" with product: product'
+  to: '        render "product-variants-select" with product, product: product'
+  position: 1412..1483
+- from: '        render "mobile-sticky-slide-popup" with product: product, current_variant:
+    current_variant'
+  to: '        render "mobile-sticky-slide-popup" with product, product: product,
+    current_variant: current_variant'
+  position: 1484..1591
+{% endcomment %}

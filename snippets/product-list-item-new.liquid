@@ -221,11 +221,28 @@
 
 			{% if settings.enable_product_progressbar and product.available and settings.show_progressbar_on_cands %}
 				{% if settings.use_tags_to_display_quantity != true or show_quantity_bar %}
-					{% render 'product-quantity-progress' with product: product, limited_default: limited_default, qty_sold: qty_sold, quantity: quantity, display_limited: display_limited %}
+					{% render 'product-quantity-progress' with product, product: product, limited_default: limited_default, qty_sold: qty_sold, quantity: quantity, display_limited: display_limited %}
 				{% endif %}
 			{% endif %}
 
-            {% render 'product-get-control-new' with product: product %}
+            {% render 'product-get-control-new' with product, product: product %}
         </div>
     </div>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'product-quantity-progress' with product: product, limited_default:
+    limited_default, qty_sold: qty_sold, quantity: quantity, display_limited: display_limited
+    %}"
+  to: "{% render 'product-quantity-progress' with product, product: product, limited_default:
+    limited_default, qty_sold: qty_sold, quantity: quantity, display_limited: display_limited
+    %}"
+  position: 10133..10312
+- from: "{% render 'product-get-control-new' with product: product %}"
+  to: "{% render 'product-get-control-new' with product, product: product %}"
+  position: 10357..10426
+{% endcomment %}

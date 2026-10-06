@@ -13,7 +13,7 @@
 	assign button_font_size = section.settings.button_font_size
 	assign is_mobile = true
 	if blocks.size > 0
-		render 'slideshow' with button_font_size: button_font_size, fullwidth: fullwidth, bottom_padding: bottom_padding, dots: dots, speed: speed, blocks: blocks, heading_color: heading_color, heading_font_size: heading_font_size, subheading_color: subheading_color, subheading_font_size: subheading_font_size, button_bg_color: button_bg_color, button_text_color: button_text_color, is_mobile: is_mobile
+		render 'slideshow' with button_font_size, button_font_size: button_font_size, fullwidth: fullwidth, bottom_padding: bottom_padding, dots: dots, speed: speed, blocks: blocks, heading_color: heading_color, heading_font_size: heading_font_size, subheading_color: subheading_color, subheading_font_size: subheading_font_size, button_bg_color: button_bg_color, button_text_color: button_text_color, is_mobile: is_mobile
 	endif
 -%}
 {% schema %}
@@ -313,4 +313,22 @@
 		}
 	]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "\t\trender 'slideshow' with button_font_size: button_font_size, fullwidth:
+    fullwidth, bottom_padding: bottom_padding, dots: dots, speed: speed, blocks: blocks,
+    heading_color: heading_color, heading_font_size: heading_font_size, subheading_color:
+    subheading_color, subheading_font_size: subheading_font_size, button_bg_color:
+    button_bg_color, button_text_color: button_text_color, is_mobile: is_mobile"
+  to: "\t\trender 'slideshow' with button_font_size, button_font_size: button_font_size,
+    fullwidth: fullwidth, bottom_padding: bottom_padding, dots: dots, speed: speed,
+    blocks: blocks, heading_color: heading_color, heading_font_size: heading_font_size,
+    subheading_color: subheading_color, subheading_font_size: subheading_font_size,
+    button_bg_color: button_bg_color, button_text_color: button_text_color, is_mobile:
+    is_mobile"
+  position: 699..1115
+{%- endcomment -%}

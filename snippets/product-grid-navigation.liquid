@@ -11,7 +11,7 @@
     <a href="{{ product.url | within: collection }}" class="grid__image">
       {%- liquid
         if settings.badges_enable
-          render 'badges' with product: product
+          render 'badges' with product, product: product
         endif
       -%}
       {% if settings.product_layout_option != "product_none" and settings.badges_enable %}
@@ -110,3 +110,13 @@
   </div>
 </div>
 
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "          render 'badges' with product: product"
+  to: "          render 'badges' with product, product: product"
+  position: 392..448
+{% endcomment %}

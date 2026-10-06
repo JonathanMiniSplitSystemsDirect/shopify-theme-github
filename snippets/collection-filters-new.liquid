@@ -1,13 +1,40 @@
 <div class="collection-filters">
 	{%- liquid
         if settings.sort-dropdown-a-check
-			render 'collection-filters-item' with filter_id: "filterDropA", tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags, sort: settings.sort_a, filter_heading: settings.filter1heading, is_color: settings.filter_a_color
+			render 'collection-filters-item' with filter_id, filter_id: "filterDropA", tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags, sort: settings.sort_a, filter_heading: settings.filter1heading, is_color: settings.filter_a_color
 		endif
 		if settings.sort-dropdown-b-check
-			render 'collection-filters-item' with filter_id: "filterDropB", tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags, sort: settings.sort_b, filter_heading: settings.filter2heading, is_color: settings.filter_b_color
+			render 'collection-filters-item' with filter_id, filter_id: "filterDropB", tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags, sort: settings.sort_b, filter_heading: settings.filter2heading, is_color: settings.filter_b_color
 		endif
 		if settings.sort-dropdown-c-check
-			render 'collection-filters-item' with filter_id: "filterDropC", tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags, sort: settings.sort_c, filter_heading: settings.filter3heading, is_color: settings.filter_c_color
+			render 'collection-filters-item' with filter_id, filter_id: "filterDropC", tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags, sort: settings.sort_c, filter_heading: settings.filter3heading, is_color: settings.filter_c_color
 		endif
     -%}
-</div>
+</div>{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "\t\t\trender 'collection-filters-item' with filter_id: \"filterDropA\", tags:
+    tags, collection: collection, current_tags: current_tags, active_tags: active_tags,
+    sort: settings.sort_a, filter_heading: settings.filter1heading, is_color: settings.filter_a_color"
+  to: "\t\t\trender 'collection-filters-item' with filter_id, filter_id: \"filterDropA\",
+    tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags,
+    sort: settings.sort_a, filter_heading: settings.filter1heading, is_color: settings.filter_a_color"
+  position: 87..352
+- from: "\t\t\trender 'collection-filters-item' with filter_id: \"filterDropB\", tags:
+    tags, collection: collection, current_tags: current_tags, active_tags: active_tags,
+    sort: settings.sort_b, filter_heading: settings.filter2heading, is_color: settings.filter_b_color"
+  to: "\t\t\trender 'collection-filters-item' with filter_id, filter_id: \"filterDropB\",
+    tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags,
+    sort: settings.sort_b, filter_heading: settings.filter2heading, is_color: settings.filter_b_color"
+  position: 397..662
+- from: "\t\t\trender 'collection-filters-item' with filter_id: \"filterDropC\", tags:
+    tags, collection: collection, current_tags: current_tags, active_tags: active_tags,
+    sort: settings.sort_c, filter_heading: settings.filter3heading, is_color: settings.filter_c_color"
+  to: "\t\t\trender 'collection-filters-item' with filter_id, filter_id: \"filterDropC\",
+    tags: tags, collection: collection, current_tags: current_tags, active_tags: active_tags,
+    sort: settings.sort_c, filter_heading: settings.filter3heading, is_color: settings.filter_c_color"
+  position: 707..972
+{%- endcomment -%}

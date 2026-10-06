@@ -9,7 +9,7 @@
     </div>
     <div class="modal-new__body rte">
       <div class="cross-sell-popup__heading js-cross-sell-popup-heading">
-        {% render "product-motivator-text" with product_motivator_text: settings.related_popup_heading, free_shipping_text: settings.related_popup_heading_free_shipping %}
+        {% render "product-motivator-text" with product_motivator_text, product_motivator_text: settings.related_popup_heading, free_shipping_text: settings.related_popup_heading_free_shipping %}
       </div>
       {% if popup_text != blank %}
         <div class="cross-sell-popup__text">
@@ -22,7 +22,7 @@
             {% for product in cross_sell_collection.products %}
               {% if product.available and product.variants.size > 0 %}
                 <div class="cross-sell-popup__product-wrapper col-sm-4 js-cross-sell-product">
-                  {% render "cross-sell-popup-product" with product: product %}
+                  {% render "cross-sell-popup-product" with product, product: product %}
                 </div>
               {% endif %}
             {% endfor %}
@@ -42,3 +42,19 @@
     </footer>
   </div>
 </section>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-motivator-text" with product_motivator_text: settings.related_popup_heading,
+    free_shipping_text: settings.related_popup_heading_free_shipping %}'
+  to: '{% render "product-motivator-text" with product_motivator_text, product_motivator_text:
+    settings.related_popup_heading, free_shipping_text: settings.related_popup_heading_free_shipping
+    %}'
+  position: 618..805
+- from: '{% render "cross-sell-popup-product" with product: product %}'
+  to: '{% render "cross-sell-popup-product" with product, product: product %}'
+  position: 1339..1409
+{% endcomment %}

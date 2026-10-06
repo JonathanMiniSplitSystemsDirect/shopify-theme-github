@@ -75,7 +75,7 @@
         <a href="{{ product.url | within: collection | split: "?" | first }}" class="grid__image">
           {%- liquid
             if settings.badges_enable
-              render 'badges' with product: product
+              render 'badges' with product, product: product
             endif
           -%}
           {% if settings.product_layout_option != "product_none" and settings.badges_enable %}
@@ -187,7 +187,7 @@
             {% endif %}
           </h5>
         </div>
-        {% render 'product-get-control' with product: product %}
+        {% render 'product-get-control' with product, product: product %}
         {% if settings.display_review_star_collection %}
           {% if settings.productreview == 'loox' %}
             <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
@@ -280,7 +280,7 @@
           {% endif %}
         {% endif %}
         {% if template == 'page.wishlist' %}
-          <div class="product-tile--tile-actions flex pro_{{ product.id }}">{% render 'wishlist-button' with product: product %}</div>
+          <div class="product-tile--tile-actions flex pro_{{ product.id }}">{% render 'wishlist-button' with product, product: product %}</div>
         {% endif %}
       </div>
       <script id="product-json-{{ product.id }}_{{ type }}" type="text/template" data-no-instant>{{ product | json }}</script>
@@ -596,4 +596,19 @@
         {% endif %}
       </script>
     </div>
-  </div>{% comment %}<!-- ymq option done -->{% endcomment %}
+  </div>{% comment %}<!-- ymq option done -->{% endcomment %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "              render 'badges' with product: product"
+  to: "              render 'badges' with product, product: product"
+  position: 2932..2992
+- from: "{% render 'product-get-control' with product: product %}"
+  to: "{% render 'product-get-control' with product, product: product %}"
+  position: 10448..10513
+- from: "{% render 'wishlist-button' with product: product %}"
+  to: "{% render 'wishlist-button' with product, product: product %}"
+  position: 15595..15656
+{%- endcomment -%}

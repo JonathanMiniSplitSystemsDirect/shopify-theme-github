@@ -134,7 +134,7 @@
       {% endif %}
 
       {% if badges_enable %}
-        {% render "product-badges" with product: product %}
+        {% render "product-badges" with product, product: product %}
       {% endif %}
 
       {% if is_to_show_quickview %}
@@ -236,7 +236,7 @@
       {% endif %}
 
       {% if template == 'collection' or template == 'collection-list' %}
-        {% render 'product-get-control-new' with product: product %}
+        {% render 'product-get-control-new' with product, product: product %}
       {% endif %}
 
       {% if display_review_star_collection %}
@@ -255,9 +255,28 @@
 
 		{% if settings.enable_product_progressbar and product.available and settings.show_progressbar_on_cands %}
 			{% if settings.use_tags_to_display_quantity != true or show_quantity_bar %}
-				{% render "product-quantity-progress" with product: product, limited_default: limited_default, display_quantity: display_quantity, display_limited: display_limited, qty_sold: qty_sold, quantity: quantity %}
+				{% render "product-quantity-progress" with product, product: product, limited_default: limited_default, display_quantity: display_quantity, display_limited: display_limited, qty_sold: qty_sold, quantity: quantity %}
 			{% endif %}
 		{% endif %}
     </div>
   </div>
-</div>
+</div>{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-badges" with product: product %}'
+  to: '{% render "product-badges" with product, product: product %}'
+  position: 5920..5980
+- from: "{% render 'product-get-control-new' with product: product %}"
+  to: "{% render 'product-get-control-new' with product, product: product %}"
+  position: 9862..9931
+- from: '{% render "product-quantity-progress" with product: product, limited_default:
+    limited_default, display_quantity: display_quantity, display_limited: display_limited,
+    qty_sold: qty_sold, quantity: quantity %}'
+  to: '{% render "product-quantity-progress" with product, product: product, limited_default:
+    limited_default, display_quantity: display_quantity, display_limited: display_limited,
+    qty_sold: qty_sold, quantity: quantity %}'
+  position: 10772..10987
+{%- endcomment -%}

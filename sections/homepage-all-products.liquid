@@ -21,7 +21,7 @@
 			<div class="collection-products__grid">
 				{%- for product in section_products limit: grid -%}
 					<div class="collection-products__product">
-						{%- render "product-grid-item-new" with product: product -%}
+						{%- render "product-grid-item-new" with product, product: product -%}
 					</div>
 				{%- endfor -%}
 			</div>
@@ -119,3 +119,13 @@
 	]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{%- render "product-grid-item-new" with product: product -%}'
+  to: '{%- render "product-grid-item-new" with product, product: product -%}'
+  position: 743..812
+{% endcomment %}

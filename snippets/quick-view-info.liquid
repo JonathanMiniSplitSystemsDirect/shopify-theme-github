@@ -108,25 +108,25 @@
         {{ product.title }}
     </h2>
   	{%- liquid
-        render "product-notify-me" with product: product
+        render "product-notify-me" with product, product: product
     -%}
     {% form "product", product, id: form_id, class: "product-form" %}
         {%- liquid
-            render "product-price" with product: product
+            render "product-price" with product, product: product
             if settings.display_sku
-                render "product-sku" with product: product
+                render "product-sku" with product, product: product
             endif
         -%}
         <div class="product-selectors">
             {%- liquid
-                render "product-variants-select" with product: product
+                render "product-variants-select" with product, product: product
                 if settings.variant_swatch
-                    render "product-variant-swatch" with unique_letter: "b", view_size_chart: view_size_chart, product: product
+                    render "product-variant-swatch" with unique_letter, unique_letter: "b", view_size_chart: view_size_chart, product: product
                 else
-                    render "product-variant-selects" with view_size_chart: view_size_chart, product: product
+                    render "product-variant-selects" with view_size_chart, view_size_chart: view_size_chart, product: product
                 endif
                 if settings.product_personalisation
-                    render "product-personalisation-properties" with personalisation_string: personalisation_string
+                    render "product-personalisation-properties" with personalisation_string, personalisation_string: personalisation_string
                 endif
             -%}
             <div class="product-details{% if settings.cart_button_fullwidth or settings.display_quantity_dropdown != true %} product-details--full-width{% endif %}">
@@ -137,9 +137,9 @@
                         <div class="product-actions__row">
                             <div class="product-actions__add-to-cart-wrapper js-product-add-to-cart-wrapper">
                                 {% if settings.amazonbutton and amazon_url != "" %}
-                                    {% render "product-amazon-button" with product: product, amazon_url: amazon_url %}
+                                    {% render "product-amazon-button" with product, product: product, amazon_url: amazon_url %}
                                 {% else %}
-                                    {% render "product-add-to-cart-quick-view" with product: product, free_shipping_product: free_shipping_product %}
+                                    {% render "product-add-to-cart-quick-view" with product, product: product, free_shipping_product: free_shipping_product %}
                                 {% endif %}
                             </div>
                         </div>
@@ -167,10 +167,61 @@
           endif
           if settings.enable_product_progressbar and product.available
               if settings.use_tags_to_display_quantity != true or show_quantity_bar
-                  render "product-quantity-progress" with limited_default: limited_default, display_quantity: display_quantity, display_limited: display_limited, qty_sold: qty_sold, quantity: quantity
+                  render "product-quantity-progress" with limited_default, limited_default: limited_default, display_quantity: display_quantity, display_limited: display_limited, qty_sold: qty_sold, quantity: quantity
               endif
           endif
         endif
         render "product-reasons"
     -%}
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: 'render "product-notify-me" with product: product'
+  to: 'render "product-notify-me" with product, product: product'
+  position: 3543..3600
+- from: 'render "product-price" with product: product'
+  to: 'render "product-price" with product, product: product'
+  position: 3710..3763
+- from: '                render "product-sku" with product: product'
+  to: '                render "product-sku" with product, product: product'
+  position: 3800..3867
+- from: 'render "product-variants-select" with product: product'
+  to: 'render "product-variants-select" with product, product: product'
+  position: 3977..4040
+- from: '                    render "product-variant-swatch" with unique_letter: "b",
+    view_size_chart: view_size_chart, product: product'
+  to: '                    render "product-variant-swatch" with unique_letter, unique_letter:
+    "b", view_size_chart: view_size_chart, product: product'
+  position: 4084..4226
+- from: '                    render "product-variant-selects" with view_size_chart:
+    view_size_chart, product: product'
+  to: '                    render "product-variant-selects" with view_size_chart,
+    view_size_chart: view_size_chart, product: product'
+  position: 4248..4373
+- from: '                    render "product-personalisation-properties" with personalisation_string:
+    personalisation_string'
+  to: '                    render "product-personalisation-properties" with personalisation_string,
+    personalisation_string: personalisation_string'
+  position: 4448..4587
+- from: '{% render "product-amazon-button" with product: product, amazon_url: amazon_url
+    %}'
+  to: '{% render "product-amazon-button" with product, product: product, amazon_url:
+    amazon_url %}'
+  position: 5260..5351
+- from: '{% render "product-add-to-cart-quick-view" with product: product, free_shipping_product:
+    free_shipping_product %}'
+  to: '{% render "product-add-to-cart-quick-view" with product, product: product,
+    free_shipping_product: free_shipping_product %}'
+  position: 5431..5553
+- from: '                  render "product-quantity-progress" with limited_default:
+    limited_default, display_quantity: display_quantity, display_limited: display_limited,
+    qty_sold: qty_sold, quantity: quantity'
+  to: '                  render "product-quantity-progress" with limited_default,
+    limited_default: limited_default, display_quantity: display_quantity, display_limited:
+    display_limited, qty_sold: qty_sold, quantity: quantity'
+  position: 6934..7151
+{% endcomment %}

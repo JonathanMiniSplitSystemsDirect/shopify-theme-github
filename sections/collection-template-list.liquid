@@ -171,7 +171,7 @@
 						<div class="collection-page__products-row-wrapper">
 							{% for product in collection.products %}
 								<div class="collection-page__product-list">
-									{% render "product-list-item-new" with product: product %}
+									{% render "product-list-item-new" with product, product: product %}
 								</div>
 							{% endfor %}
 						</div>
@@ -190,4 +190,13 @@
     "name": "Collection Template List",
     "settings": []
   }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-list-item-new" with product: product %}'
+  to: '{% render "product-list-item-new" with product, product: product %}'
+  position: 9064..9131
+{%- endcomment -%}

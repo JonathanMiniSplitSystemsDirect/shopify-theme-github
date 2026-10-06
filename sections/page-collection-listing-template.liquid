@@ -30,7 +30,7 @@
                   unless settings.show_in_carousel
                     assign product_list_class = 'large--one-fifth medium--one-half'
                   endunless
-                  render 'product-grid-item' with product: product, product_list_class: product_list_class
+                  render 'product-grid-item' with product, product: product, product_list_class: product_list_class
                 endfor
               -%}
           {% if settings.show_in_carousel %}
@@ -46,4 +46,15 @@
     "name": "Collection Listing Page",
     "settings": []
   }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "                  render 'product-grid-item' with product: product, product_list_class:
+    product_list_class"
+  to: "                  render 'product-grid-item' with product, product: product,
+    product_list_class: product_list_class"
+  position: 1680..1795
+{%- endcomment -%}

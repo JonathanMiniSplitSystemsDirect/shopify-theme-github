@@ -8,7 +8,7 @@
     <!-- Product Tile Grid -->
     <div class="wishlist-grid flex" style="display: none">
       {% for product in collections.all.products %}
-      	{% render 'product-grid-item' with product: product %}
+      	{% render 'product-grid-item' with product, product: product %}
       {% endfor %}
       <div class="wishlist-grid--empty-list flex">
         <div class="empty-list--info">
@@ -34,4 +34,13 @@
     "name": "Wishlist Page",
     "settings": []
   }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'product-grid-item' with product: product %}"
+  to: "{% render 'product-grid-item' with product, product: product %}"
+  position: 399..462
+{%- endcomment -%}

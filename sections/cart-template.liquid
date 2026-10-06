@@ -420,7 +420,7 @@
               <h2 class=" section_title">{{ 'cart.general.related_title' | t }}</h2>
               <div class="carousel-product collection-products__slider js-collection-products">
                 {% for product in collections[settings.cart_related_collection].products %}
-                  {% render 'product-grid-item' with product: product, type: type %}
+                  {% render 'product-grid-item' with product, product: product, type: type %}
                 {% endfor %}
               </div>
             </div>
@@ -549,4 +549,13 @@ setTimeout(function(){
     document.dispatchEvent(new CustomEvent("initMotivatorText"));
   }
 </script>
-{% comment %}<!-- ymq option done -->{% endcomment %}
+{% comment %}<!-- ymq option done -->{% endcomment %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'product-grid-item' with product: product, type: type %}"
+  to: "{% render 'product-grid-item' with product, product: product, type: type %}"
+  position: 30521..30596
+{%- endcomment -%}

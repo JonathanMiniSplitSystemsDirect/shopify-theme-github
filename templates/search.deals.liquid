@@ -190,7 +190,7 @@
       {% endif %}
       {% render 'search-sorting' %}
       {% if settings.enable-filters %}
-        {% render 'search-filters' with current_tags: current_tags %}
+        {% render 'search-filters' with current_tags, current_tags: current_tags %}
       {% endif %}
 
       {% paginate search.results by 20 %}
@@ -210,7 +210,7 @@
                   endif
                 endfor
                 if  hideupsell == false
-                  render 'product-grid-item' with type: type, product: product
+                  render 'product-grid-item' with type, type: type, product: product
                   cycle '', '', '', ''
                 endif
               endif
@@ -239,7 +239,7 @@
             for product in search_products
               unless product.object_type == 'product'
                 assign ff = ff | plus: 1
-                render 'product-grid-item-search' with type: type, product: product
+                render 'product-grid-item-search' with type, type: type, product: product
               endunless
             endfor
           -%}
@@ -452,4 +452,22 @@
           window.location.href = currentUrl;
       });
     });
-  </script>
+  </script>{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'search-filters' with current_tags: current_tags %}"
+  to: "{% render 'search-filters' with current_tags, current_tags: current_tags %}"
+  position: 7406..7481
+- from: "                  render 'product-grid-item' with type: type, product: product"
+  to: "                  render 'product-grid-item' with type, type: type, product:
+    product"
+  position: 8302..8386
+- from: "                render 'product-grid-item-search' with type: type, product:
+    product"
+  to: "                render 'product-grid-item-search' with type, type: type, product:
+    product"
+  position: 9245..9334
+{%- endcomment -%}

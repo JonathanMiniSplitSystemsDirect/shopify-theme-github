@@ -227,12 +227,12 @@
   endfor
 -%}
 <section data-section-id="{{ section.id }}" data-section-type="product" data-enable-history-state="true">
-  {% render "product-meta-tags" with product: product %}
+  {% render "product-meta-tags" with product, product: product %}
   <div class="product js-product" data-handle="{{ product.handle }}">
     <div class="container">
-      {% render 'breadcrumb' with product: product %}
+      {% render 'breadcrumb' with product, product: product %}
       <div class="product__main{% if settings.product_thumbnails == 'Bottom' %} product__main--slider-large{% endif %}{% if settings.scroll_image_feature %} js-product-main{% endif %}">
-        {% render "product-images-slider" with product: product %}
+        {% render "product-images-slider" with product, product: product %}
         <div class="product-info" id="main-product-info">
           {% form "product", product, id: form_id, class: "product-form" %}
             {%- for block in section.blocks -%}
@@ -262,13 +262,13 @@
                 {%- when 'flash_sold' -%}
                   {%- liquid
                     if settings.product_flash_sold_enable and product_flash_sold_enable and product.available
-                      render "product-flash-sold" with product: product
+                      render "product-flash-sold" with product, product: product
                     endif
                   -%}
                 {%- when 'price' -%}
                   <meta content="{{ shop.currency }}"/>
                   <link href="http://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"/>
-                  {% render "product-price" with product: product %}
+                  {% render "product-price" with product, product: product %}
                   <div class="hc-shop-pay--product-installments">
                      {{ form | payment_terms }}
                    </div>
@@ -276,29 +276,29 @@
                 {%- when 'sku' -%}
                   {%- liquid
                     if settings.display_sku
-                      render "product-sku" with product: product
+                      render "product-sku" with product, product: product
                     endif
                   -%}
                 {%- when 'checklist' -%}
                   {%- liquid
                     if settings.enable_checklist and checklist != ""
-                      render "product-checklist" with checklist: checklist
+                      render "product-checklist" with checklist, checklist: checklist
                     endif
                   -%}
                 {%- when 'variant_picker' -%}
                   <div class="product-selectors">
                     {%- liquid
                       if settings.variant_swatch
-                        render "product-variant-swatch" with product: product, unique_letter: "c", view_size_chart: view_size_chart
+                        render "product-variant-swatch" with product, product: product, unique_letter: "c", view_size_chart: view_size_chart
                       else
-                        render "product-variant-selects" with product: product
+                        render "product-variant-selects" with product, product: product
                       endif
                     -%}
                   </div>
                   {%- liquid
-                    render "product-variants-select" with product: product
+                    render "product-variants-select" with product, product: product
                     if settings.product_personalisation
-                      render "product-personalisation-properties" with product: product, personalisation_string: personalisation_string
+                      render "product-personalisation-properties" with product, product: product, personalisation_string: personalisation_string
                     endif
                   -%}
 <div id="infiniteoptions-container"></div>
@@ -306,25 +306,25 @@
                   {% if product.available %}
                     <div class="product-details{% if settings.cart_button_fullwidth %} product-details--full-width{% endif %} js-product-details{% unless product.selected_or_first_available_variant.available %} hidden{% endunless %}">
                       <div class="product-details__row{% unless settings.cart_button_fullwidth %} product-details__row--small{% endunless %}">
-                        {% render "product-quantity" with multibuy_prompt: multibuy_prompt %}
+                        {% render "product-quantity" with multibuy_prompt, multibuy_prompt: multibuy_prompt %}
                         <div class="product-actions{% if multibuy_prompt and settings.multibuy_enable %} no-padding_top{% endif %}">
                           {% assign hide_atc_on_mobile = settings.disableatc %}
                           <div class="product-actions__row{% if hide_atc_on_mobile %} product-actions__row--hide-mobile{% endif %}">
                             <div class="product-actions__add-to-cart-wrapper js-product-add-to-cart-wrapper">
                               {%- liquid
                                 if multibuy_prompt and settings.multibuy_enable
-                                  render "product-multibuy-counter" with product: product
+                                  render "product-multibuy-counter" with product, product: product
                                 endif
                                 if settings.amazonbutton and amazon_url != ""
-                                  render "product-amazon-button" with product: product, amazon_url: amazon_url
+                                  render "product-amazon-button" with product, product: product, amazon_url: amazon_url
                                 else
-                                  render "product-add-to-cart" with product: product, free_shipping_product: free_shipping_product
+                                  render "product-add-to-cart" with product, product: product, free_shipping_product: free_shipping_product
                                 endif
                               -%}
                             </div>
                             {% if settings.enable_wishlist %}
                             <div class="product-actions__wishlist-wrapper">
-                              {% render "product-wishlist-button" with product: product %}
+                              {% render "product-wishlist-button" with product, product: product %}
                             </div>
                             {% endif %}
                           </div>
@@ -354,28 +354,28 @@
                         if section.settings.enable_product_review
                           if section.settings.review_location == "show_reviews_separate_below_buttons"
                             if settings.product_review_type == "loox"
-                              render 'product-reviews-loox' with product: product
+                              render 'product-reviews-loox' with product, product: product
                             endif
                             if settings.product_review_type == "shopify_reviews"
-                              render 'product-reviews-shopify' with product: product
+                              render 'product-reviews-shopify' with product, product: product
                             endif
                           elsif reviews_below_atc
                             if settings.product_review_type == "loox"
-                              render 'product-reviews-loox' with product: product
+                              render 'product-reviews-loox' with product, product: product
                             endif
                             if settings.product_review_type == "shopify_reviews"
-                              render 'product-reviews-shopify' with product: product
+                              render 'product-reviews-shopify' with product, product: product
                             endif
                           endif
                         endif
                         if section.settings.description_location == 'description_below_buttons'
-                            render "product-description" with product: product
+                            render "product-description" with product, product: product
                         endif
                         unless no_tabs
                           if tab_below_atc and section.settings.tabs_location == "tabs_below_buttons" and tabs_position_bottom_by_tag == false
-                            render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                            render "product-tabs-new" with product, product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
                           elsif section.settings.tabs_location == "tabs_below_buttons" and tabs_position_bottom_by_tag == false
-                            render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                            render "product-tabs-new" with product, product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
                           endif
                         endunless
                       -%}
@@ -386,7 +386,7 @@
                     if product.available
                       if settings.enable_product_progressbar and product.available
                         if settings.use_tags_to_display_quantity != true or show_quantity_bar
-                          render "product-quantity-progress" with product: product, limited_default: limited_default, display_quantity: display_quantity, display_limited: display_limited, qty_sold: qty_sold, quantity: quantity
+                          render "product-quantity-progress" with product, product: product, limited_default: limited_default, display_quantity: display_quantity, display_limited: display_limited, qty_sold: qty_sold, quantity: quantity
                         endif
                       endif
                     endif
@@ -396,7 +396,7 @@
                     if product.available
                       if show_order_estimate
                         if section.settings.enable_delivery_option
-                          render "product-delivery-estimate" with product: product
+                          render "product-delivery-estimate" with product, product: product
                         endif
                       endif
                     endif
@@ -405,7 +405,7 @@
                   {%- liquid
                     if product.available
                       if settings.informations_alert_enable
-                        render "product-information-alert" with product: product
+                        render "product-information-alert" with product, product: product
                       endif
                     endif
                   -%}
@@ -413,7 +413,7 @@
                   {%- liquid
                     if product.available
                       if settings.visitors_counter_enable
-                        render "product-visitors-counter" with product: product
+                        render "product-visitors-counter" with product, product: product
                       endif
                     endif
                   -%}
@@ -421,7 +421,7 @@
                   {%- liquid
                     if product.available
                       if settings.orders_counter_enable
-                        render 'product-orders-counter' with product: product
+                        render 'product-orders-counter' with product, product: product
                       endif
                     endif
                   -%}
@@ -431,13 +431,13 @@
                       if settings.enable_countdown_timer
                         if display_countdown
                           if settings.timer_model == "timer_model_1"
-                            render "product-countdown-timer-1" with product: product, expire: expire
+                            render "product-countdown-timer-1" with product, product: product, expire: expire
                           endif
                           if settings.timer_model == "timer_model_2"
-                            render "product-countdown-timer-2" with product: product, expire: expire
+                            render "product-countdown-timer-2" with product, product: product, expire: expire
                           endif
                           if settings.timer_model == "timer_model_3"
-                            render "product-countdown-timer-3" with product: product, expire: expire
+                            render "product-countdown-timer-3" with product, product: product, expire: expire
                           endif
                         endif
                       endif
@@ -447,7 +447,7 @@
                   {%- liquid
                     if product.available
                       if settings.product_show_motivator_text
-                        render "product-motivator-text" with product: product
+                        render "product-motivator-text" with product, product: product
                       endif
                     endif
                   -%}
@@ -455,7 +455,7 @@
                   {%- liquid
                     if product.available
                       if settings.product_we_ship_fast_hide
-                        render "product-motivator-additional-text" with product: product
+                        render "product-motivator-additional-text" with product, product: product
                       endif
                     endif
                   -%}
@@ -463,18 +463,18 @@
             {%- endfor -%}
           {% endform %}
           {%- liquid
-            render "variant-notify-me-new" with product: product
+            render "variant-notify-me-new" with product, product: product
             assign form_id = "AddToCartForm--" | append: product.id
-          	render "product-notify-me" with product: product
+          	render "product-notify-me" with product, product: product
           -%}
           <div>
             {%- liquid
-              render "product-reasons" with product: product, position: 'right'
+              render "product-reasons" with product, product: product, position: 'right'
               unless no_tabs
                 if tab_below_atc and section.settings.tabs_location == "tabs_on_right_side" and tabs_position_bottom_by_tag == false
-                  render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                  render "product-tabs-new" with product, product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
                 elsif section.settings.tabs_location == "tabs_on_right_side" and tabs_position_bottom_by_tag == false
-                  render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
+                  render "product-tabs-new" with product, product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc
                 endif
               endunless
             -%}
@@ -485,7 +485,7 @@
       {% if section.settings.tabs_location == "tabs_below_images" or tabs_position_bottom_by_tag == true %}
       {% if tab_below_atc %}
       <div class="product__below">
-        {% render "product-tabs-new" with product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc %}
+        {% render "product-tabs-new" with product, product: product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc %}
       </div>
       {% else %}
       <div class="product__below">
@@ -519,10 +519,10 @@
 {%- liquid
   if product.available
     if settings.stickycartenable
-      render "product-sticky-cart" with product: product, show_reviews: section.settings.display_review_star_product, amazon_url: amazon_url
+      render "product-sticky-cart" with product, product: product, show_reviews: section.settings.display_review_star_product, amazon_url: amazon_url
     endif
     unless settings.sticky_atc_mobile == "option_1"
-      render "product-sticky-cart-mobile" with product: product, amazon_url: amazon_url
+      render "product-sticky-cart-mobile" with product, product: product, amazon_url: amazon_url
     endunless
   endif
 -%}
@@ -1009,4 +1009,188 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-meta-tags" with product: product %}'
+  to: '{% render "product-meta-tags" with product, product: product %}'
+  position: 8240..8303
+- from: "{% render 'breadcrumb' with product: product %}"
+  to: "{% render 'breadcrumb' with product, product: product %}"
+  position: 8408..8464
+- from: '{% render "product-images-slider" with product: product %}'
+  to: '{% render "product-images-slider" with product, product: product %}'
+  position: 8659..8726
+- from: '                      render "product-flash-sold" with product: product'
+  to: '                      render "product-flash-sold" with product, product: product'
+  position: 10391..10471
+- from: '{% render "product-price" with product: product %}'
+  to: '{% render "product-price" with product, product: product %}'
+  position: 10747..10806
+- from: '                      render "product-sku" with product: product'
+  to: '                      render "product-sku" with product, product: product'
+  position: 11056..11129
+- from: '                      render "product-checklist" with checklist: checklist'
+  to: '                      render "product-checklist" with checklist, checklist:
+    checklist'
+  position: 11317..11402
+- from: '                        render "product-variant-swatch" with product: product,
+    unique_letter: "c", view_size_chart: view_size_chart'
+  to: '                        render "product-variant-swatch" with product, product:
+    product, unique_letter: "c", view_size_chart: view_size_chart'
+  position: 11627..11767
+- from: '                        render "product-variant-selects" with product: product'
+  to: '                        render "product-variant-selects" with product, product:
+    product'
+  position: 11795..11882
+- from: 'render "product-variants-select" with product: product'
+  to: 'render "product-variants-select" with product, product: product'
+  position: 12009..12072
+- from: '                      render "product-personalisation-properties" with product:
+    product, personalisation_string: personalisation_string'
+  to: '                      render "product-personalisation-properties" with product,
+    product: product, personalisation_string: personalisation_string'
+  position: 12129..12273
+- from: '{% render "product-quantity" with multibuy_prompt: multibuy_prompt %}'
+  to: '{% render "product-quantity" with multibuy_prompt, multibuy_prompt: multibuy_prompt
+    %}'
+  position: 12861..12947
+- from: '                                  render "product-multibuy-counter" with
+    product: product'
+  to: '                                  render "product-multibuy-counter" with product,
+    product: product'
+  position: 13525..13623
+- from: '                                  render "product-amazon-button" with product:
+    product, amazon_url: amazon_url'
+  to: '                                  render "product-amazon-button" with product,
+    product: product, amazon_url: amazon_url'
+  position: 13740..13859
+- from: '                                  render "product-add-to-cart" with product:
+    product, free_shipping_product: free_shipping_product'
+  to: '                                  render "product-add-to-cart" with product,
+    product: product, free_shipping_product: free_shipping_product'
+  position: 13897..14036
+- from: '{% render "product-wishlist-button" with product: product %}'
+  to: '{% render "product-wishlist-button" with product, product: product %}'
+  position: 14312..14381
+- from: "                              render 'product-reviews-loox' with product:
+    product"
+  to: "                              render 'product-reviews-loox' with product, product:
+    product"
+  position: 16339..16429
+- from: "                              render 'product-reviews-shopify' with product:
+    product"
+  to: "                              render 'product-reviews-shopify' with product,
+    product: product"
+  position: 16545..16638
+- from: "                              render 'product-reviews-loox' with product:
+    product"
+  to: "                              render 'product-reviews-loox' with product, product:
+    product"
+  position: 16793..16883
+- from: "                              render 'product-reviews-shopify' with product:
+    product"
+  to: "                              render 'product-reviews-shopify' with product,
+    product: product"
+  position: 16999..17092
+- from: '                            render "product-description" with product: product'
+  to: '                            render "product-description" with product, product:
+    product'
+  position: 17285..17372
+- from: '                            render "product-tabs-new" with product: product,
+    custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  to: '                            render "product-tabs-new" with product, product:
+    product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  position: 17585..17751
+- from: '                            render "product-tabs-new" with product: product,
+    custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  to: '                            render "product-tabs-new" with product, product:
+    product, custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  position: 17880..18046
+- from: '                          render "product-quantity-progress" with product:
+    product, limited_default: limited_default, display_quantity: display_quantity,
+    display_limited: display_limited, qty_sold: qty_sold, quantity: quantity'
+  to: '                          render "product-quantity-progress" with product,
+    product: product, limited_default: limited_default, display_quantity: display_quantity,
+    display_limited: display_limited, qty_sold: qty_sold, quantity: quantity'
+  position: 18483..18718
+- from: '                          render "product-delivery-estimate" with product:
+    product'
+  to: '                          render "product-delivery-estimate" with product,
+    product: product'
+  position: 19052..19143
+- from: '                        render "product-information-alert" with product:
+    product'
+  to: '                        render "product-information-alert" with product, product:
+    product'
+  position: 19425..19514
+- from: '                        render "product-visitors-counter" with product: product'
+  to: '                        render "product-visitors-counter" with product, product:
+    product'
+  position: 19763..19851
+- from: "                        render 'product-orders-counter' with product: product"
+  to: "                        render 'product-orders-counter' with product, product:
+    product"
+  position: 20096..20182
+- from: '                            render "product-countdown-timer-1" with product:
+    product, expire: expire'
+  to: '                            render "product-countdown-timer-1" with product,
+    product: product, expire: expire'
+  position: 20543..20652
+- from: '                            render "product-countdown-timer-2" with product:
+    product, expire: expire'
+  to: '                            render "product-countdown-timer-2" with product,
+    product: product, expire: expire'
+  position: 20754..20863
+- from: '                            render "product-countdown-timer-3" with product:
+    product, expire: expire'
+  to: '                            render "product-countdown-timer-3" with product,
+    product: product, expire: expire'
+  position: 20965..21074
+- from: '                        render "product-motivator-text" with product: product'
+  to: '                        render "product-motivator-text" with product, product:
+    product'
+  position: 21387..21473
+- from: '                        render "product-motivator-additional-text" with product:
+    product'
+  to: '                        render "product-motivator-additional-text" with product,
+    product: product'
+  position: 21733..21830
+- from: 'render "variant-notify-me-new" with product: product'
+  to: 'render "variant-notify-me-new" with product, product: product'
+  position: 22021..22082
+- from: "          \trender \"product-notify-me\" with product: product"
+  to: "          \trender \"product-notify-me\" with product, product: product"
+  position: 22151..22219
+- from: 'render "product-reasons" with product: product, position: ''right'''
+  to: 'render "product-reasons" with product, product: product, position: ''right'''
+  position: 22287..22361
+- from: '                  render "product-tabs-new" with product: product, custom_tabs:
+    custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  to: '                  render "product-tabs-new" with product, product: product,
+    custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  position: 22524..22680
+- from: '                  render "product-tabs-new" with product: product, custom_tabs:
+    custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  to: '                  render "product-tabs-new" with product, product: product,
+    custom_tabs: custom_tabs, section: section, reviews_below_atc: reviews_below_atc'
+  position: 22799..22955
+- from: '{% render "product-tabs-new" with product: product, custom_tabs: custom_tabs,
+    section: section, reviews_below_atc: reviews_below_atc %}'
+  to: '{% render "product-tabs-new" with product, product: product, custom_tabs: custom_tabs,
+    section: section, reviews_below_atc: reviews_below_atc %}'
+  position: 23270..23414
+- from: '      render "product-sticky-cart" with product: product, show_reviews: section.settings.display_review_star_product,
+    amazon_url: amazon_url'
+  to: '      render "product-sticky-cart" with product, product: product, show_reviews:
+    section.settings.display_review_star_product, amazon_url: amazon_url'
+  position: 24492..24641
+- from: '      render "product-sticky-cart-mobile" with product: product, amazon_url:
+    amazon_url'
+  to: '      render "product-sticky-cart-mobile" with product, product: product, amazon_url:
+    amazon_url'
+  position: 24704..24800
+{%- endcomment -%}

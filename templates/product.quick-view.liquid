@@ -2,10 +2,10 @@
   layout none
 -%}
 <div class="quick-view js-quick-view" data-section-type="quick-view-product">
-  {% render "product-meta-tags" with product: product %}
+  {% render "product-meta-tags" with product, product: product %}
   <div class="quick-view__container">
-    {% render "quick-view-images" with product: product %}
-    {% render "quick-view-info" with product: product %}
+    {% render "quick-view-images" with product, product: product %}
+    {% render "quick-view-info" with product, product: product %}
   </div>
   {% unless product == empty %}
   	<script type="application/json" data-product-json>{{ product | json }}</script>
@@ -21,3 +21,19 @@
       ]
   </script>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-meta-tags" with product: product %}'
+  to: '{% render "product-meta-tags" with product, product: product %}'
+  position: 109..172
+- from: '{% render "quick-view-images" with product: product %}'
+  to: '{% render "quick-view-images" with product, product: product %}'
+  position: 215..278
+- from: '{% render "quick-view-info" with product: product %}'
+  to: '{% render "quick-view-info" with product, product: product %}'
+  position: 283..344
+{% endcomment %}

@@ -47,7 +47,7 @@
                     </h3>
 
                     <div class="mobile-sticky-slide-popup__price">
-                        {% render "product-price" with product: product %}
+                        {% render "product-price" with product, product: product %}
                     </div>
                 </div>
             </div>
@@ -56,15 +56,15 @@
                 {%- liquid
                     render "product-variants-select"
                     if settings.variant_swatch
-                        render "product-variant-swatch" with product: product, unique_letter: "a"
+                        render "product-variant-swatch" with product, product: product, unique_letter: "a"
                     else
-                        render "product-variant-selects" with product: product
+                        render "product-variant-selects" with product, product: product
                     endif
                 -%}
             </div>
             {%- liquid
                 if settings.product_personalisation
-                    render "product-personalisation-properties" with product: product, personalisation_string: personalisation_string
+                    render "product-personalisation-properties" with product, product: product, personalisation_string: personalisation_string
                 endif
                 assign product-cross-sell-id = blank
                 for tag in product.tags
@@ -144,3 +144,27 @@
         {% endform %}
     </div>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-price" with product: product %}'
+  to: '{% render "product-price" with product, product: product %}'
+  position: 2316..2375
+- from: '                        render "product-variant-swatch" with product: product,
+    unique_letter: "a"'
+  to: '                        render "product-variant-swatch" with product, product:
+    product, unique_letter: "a"'
+  position: 2649..2755
+- from: '                        render "product-variant-selects" with product: product'
+  to: '                        render "product-variant-selects" with product, product:
+    product'
+  position: 2781..2868
+- from: '                    render "product-personalisation-properties" with product:
+    product, personalisation_string: personalisation_string'
+  to: '                    render "product-personalisation-properties" with product,
+    product: product, personalisation_string: personalisation_string'
+  position: 3009..3151
+{% endcomment %}

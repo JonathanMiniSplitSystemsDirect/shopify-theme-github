@@ -51,19 +51,19 @@
 				</div>
 
 				<div class="product-sticky-cart__options-wrapper{% if product.has_only_default_variant %} hidden{% endif %}">
-					{% render "product-variants-select" with product: product %}
-					{% render "product-variant-selects" with product: product %}
+					{% render "product-variants-select" with product, product: product %}
+					{% render "product-variant-selects" with product, product: product %}
 				</div>
               
                 <div class="product-sticky-cart__qty-atc-wrapper">
                   <div class="product-sticky-cart__quantity-wrapper">
-                    {% render "product-quantity" with product: product %}
+                    {% render "product-quantity" with product, product: product %}
                   </div>
                   <div class="product-sticky-cart__atc-wrapper js-product-sticky-atc{% unless product.selected_or_first_available_variant.available %} hidden{% endunless %}">
                     {% if settings.amazonbutton and amazon_url != "" %}
-                      {% render "product-amazon-button" with product: product %}
+                      {% render "product-amazon-button" with product, product: product %}
                     {% else %}
-                      {% render "product-add-to-cart" with product: product %}
+                      {% render "product-add-to-cart" with product, product: product %}
                     {% endif %}
                   </div>
                 </div>
@@ -71,3 +71,25 @@
 		{% endform %}
 	</div>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render "product-variants-select" with product: product %}'
+  to: '{% render "product-variants-select" with product, product: product %}'
+  position: 2847..2916
+- from: '{% render "product-variant-selects" with product: product %}'
+  to: '{% render "product-variant-selects" with product, product: product %}'
+  position: 2922..2991
+- from: '{% render "product-quantity" with product: product %}'
+  to: '{% render "product-quantity" with product, product: product %}'
+  position: 3175..3237
+- from: '{% render "product-amazon-button" with product: product %}'
+  to: '{% render "product-amazon-button" with product, product: product %}'
+  position: 3532..3599
+- from: '{% render "product-add-to-cart" with product: product %}'
+  to: '{% render "product-add-to-cart" with product, product: product %}'
+  position: 3653..3718
+{% endcomment %}
